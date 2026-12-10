@@ -1,0 +1,108 @@
+.cinematic-opening {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #000;
+  color: #f4f4f4;
+}
+
+.cinematic-opening__particles,
+.cinematic-opening__video {
+  position: absolute;
+  inset: 0;
+}
+
+.cinematic-opening__particles {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.cinematic-opening__video {
+  --horizontal-feather: min(8%, 60px);
+  --top-feather: min(12%, 64px);
+  --bottom-feather: min(9%, 48px);
+  margin: auto;
+  width: min(100%, calc(100vh * 1534 / 1278));
+  width: min(100%, calc(100dvh * 1534 / 1278));
+  height: auto;
+  aspect-ratio: 1534 / 1278;
+  object-fit: contain;
+  mask-image:
+    linear-gradient(
+      to right,
+      transparent,
+      black var(--horizontal-feather),
+      black calc(100% - var(--horizontal-feather)),
+      transparent
+    ),
+    linear-gradient(
+      to bottom,
+      transparent,
+      black var(--top-feather),
+      black calc(100% - var(--bottom-feather)),
+      transparent
+    );
+  mask-composite: intersect;
+}
+
+.cinematic-opening__status {
+  color: #b7bac2;
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+}
+
+.cinematic-opening__loading,
+.cinematic-opening__start {
+  position: absolute;
+  bottom: max(2rem, env(safe-area-inset-bottom));
+  justify-self: center;
+}
+
+.cinematic-opening__loading {
+  animation: opening-status-in 160ms 450ms both;
+}
+
+@keyframes opening-status-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.cinematic-opening__fallback {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.cinematic-opening__logo {
+  width: min(23rem, 100%);
+  max-height: 52vh;
+  object-fit: contain;
+}
+
+.cinematic-opening__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.cinematic-opening__actions button {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 1px solid #70747d;
+  border-radius: 0.25rem;
+  background: #111217;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.cinematic-opening__actions button:focus-visible {
+  outline: 2px solid #f4f4f4;
+  outline-offset: 3px;
+}
