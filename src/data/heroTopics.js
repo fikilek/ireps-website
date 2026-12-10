@@ -51,7 +51,14 @@ const chapters = [
         alt: "An illustrative map highlights the surveyed land parcel ERF 1234. Callouts distinguish the parcel boundary, the premises where service is delivered, and the roadside meter that serves those premises.",
       },
     }],
-    ["Understanding Premises", "premises"],
+    ["Understanding Premises", "premises", {
+      infographic: {
+        src: "/images/infographics/understanding-premises.png",
+        width: 1055,
+        height: 1491,
+        alt: "A premises is a municipal service location on an ERF. The diagram shows a ward, land parcel, premises and utility meter, with residential, business, institutional and industrial examples. iREPS links assets, meters, workorders and field evidence to the premises.",
+      },
+    }],
     ["Understanding Geofences", "map"],
     ["Informal ERFs", "map"],
     ["Informal Settlements", "map"],
