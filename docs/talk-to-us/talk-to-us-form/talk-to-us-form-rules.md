@@ -1,6 +1,6 @@
 # iREPS TalkToUs Form — Rules
 
-**Version:** 0.1  
+**Version:** 0.2  
 **Date:** 11 December 2026  
 **Status:** Owner-confirmed form decisions, with outstanding design items identified below  
 **Location:** `C:\dev\ireps-website\docs\talk-to-us\talk-to-us-form\talk-to-us-form-rules.md`
@@ -30,12 +30,14 @@ The room continues to follow the [primary lounge image](../iREPS%20TalkToUs_%20F
 | Email address | Required | The primary contact method; required for every enquiry reason, including feedback. |
 | Voice-call phone number | Optional | A separate telephone number for voice calls. |
 | WhatsApp number | Optional | A separate WhatsApp contact number; neither telephone field is compulsory. |
+| Office address | Required/optional decision pending | The visitor's office address, collected as a separate form field. |
 | Voice clip | Optional | An optional attachment using the same voice-clip feature as the main TalkToUs page. |
 
 - Replace the earlier combined **Full name** field with **Name** and **Surname**.
 - Name, surname and email remain required when the visitor selects **Provide feedback** or attaches a voice clip. There is no exception permitting these fields to be omitted for feedback.
 - Store name and surname separately. Keep the voice-call phone number and WhatsApp number separate; do not assume they are the same number.
 - Blank or whitespace-only values do not satisfy required text fields. Email must have a valid email format; format validation does not establish ownership of an address.
+- Include an **Office address** field. Its required/optional status, input structure and validation limits remain to be agreed; do not infer that it is compulsory merely because name, surname and email are compulsory.
 - Exact validation limits and canonical field identifiers remain to be agreed. Do not invent a production schema from this table.
 
 ## 4. Enquiry reason and Other
@@ -73,7 +75,7 @@ The owner has confirmed the following behaviour:
 2. Retain the entered information if sending fails so the visitor can correct or retry it.
 3. Confirm receipt only after the backend confirms successful storage. Clicking Send alone is not proof of receipt.
 
-Apply the preservation rule to the selected reason, Other description, identity/contact fields, written message and any selected voice attachment. Browser reload persistence and long-term local storage are separate decisions; do not assume either has been requested.
+Apply the preservation rule to the selected reason, Other description, identity/contact fields including office address, written message and any selected voice attachment. Browser reload persistence and long-term local storage are separate decisions; do not assume either has been requested.
 
 A successful enquiry with an attached voice clip requires the intended audio to be stored privately and linked to the enquiry successfully. Do not present a partial audio/message failure as complete success.
 
@@ -96,7 +98,7 @@ Do not send the following to analytics:
 
 - Name or surname.
 - Email address, voice-call phone number or WhatsApp number.
-- Organisation names, written messages or the Other description.
+- Office addresses, organisation names, written messages or the Other description.
 - Voice recordings, their contents or identifying file references.
 - Enquiry document IDs or other identifiers that link analytics back to private correspondence.
 
@@ -106,6 +108,7 @@ Detailed event contracts and the website privacy/analytics configuration remain 
 
 ## 9. Outstanding design decisions
 
+- Whether Office address is required or optional; its input structure and validation limits.
 - Whether the Other description is required; final labels and text-length limits.
 - Final Municipality / Organisation and written-message requirements, including the relationship between a written message and an optional voice clip.
 - Recorder controls, file selection, audio duration, file size and format limits.
@@ -119,4 +122,5 @@ These open items must not be silently treated as owner-approved product behaviou
 
 | Version | Date | Change |
 | --- | --- | --- |
+| 0.2 | 11 December 2026 | Adds Office address as an owner-requested form field; required/optional status and address structure remain pending. Address content follows draft-preservation and private-enquiry rules and is excluded from analytics. Version 0.1 remains preserved in Git history. |
 | 0.1 | 11 December 2026 | First form-rules register: conditional Other input; separate required name/surname/email; optional voice-call phone and WhatsApp numbers; optional voice clip shared with the main page; preserved drafts and backend-confirmed success. |
