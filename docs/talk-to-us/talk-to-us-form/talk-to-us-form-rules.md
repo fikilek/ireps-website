@@ -1,15 +1,17 @@
 # iREPS TalkToUs Form — Rules
 
-**Version:** 0.5  
+**Version:** 0.6  
 **Date:** 12 December 2026  
 **Status:** Owner-confirmed form decisions, with outstanding design items identified below  
-**Location:** `C:\dev\ireps-website\docs\talk-to-us\talk-to-us-form\talk-to-us-form-rules.md`
+**Location:** `C:\dev\ireps-website\docs\talk-to-us\talk-to-us-form\talk-to-us-form-rules-v0.6.md`
 
 ## 1. Purpose and authority
 
 This document records the latest owner-directed rules for the TalkToUs enquiry form, submission notifications and private management UI, including website statistics, activity and analytics. Where an earlier form draft differs, the confirmed decisions here take precedence. Outstanding design items remain proposals and must be settled before production implementation.
 
-The existing v0.1 form design, HTML preview and mobile screenshot remain preserved. They predate the latest field, notification and management UI decisions and must not be treated as an exact representation of these rules.
+Historical rules v0.1 through v0.5 and the existing v0.1 design artifacts remain preserved unchanged. The current-rules entry point talk-to-us-form-rules.md must be byte-for-byte identical to this v0.6 file. Follow the form README version register for future revisions. The matching form design/prototype is v0.2; it is a local design demonstration, not production implementation.
+
+Retain Facebook, Instagram and LinkedIn below Connect with iREPS at the bottom left, as shown in the primary lounge picture. Do not introduce a separate social media wall.
 
 The room continues to follow the [primary lounge image](../iREPS%20TalkToUs_%20Futuristic%20Lounge%20Connection.png) and [movie script v0.3](../talk-to-us-movie-script-v0.3.md). This file records the agreed design scope; it does not authorise application implementation or deployment.
 
@@ -29,26 +31,28 @@ Display the **iREPS office address** as read-only company contact information al
 
 The address belongs in the form's contact-information display. It is not a visitor-address input and must not be added to required visitor fields, visitor-field validation or submitted enquiry data. Preserve this owner-approved address; line wrapping and spacing may be adapted for readability without changing its content.
 
-## 3. Required identity and optional contact fields
+## 3. Form fields and validation
 
-| Field | Requirement | Rule |
+| Field | Requirement | Validation / limit |
 | --- | --- | --- |
-| Name | Required | A separate field for the visitor's name. |
-| Surname | Required | A separate field for the visitor's surname. |
-| Email address | Required | The primary contact method; required for every enquiry reason, including feedback. |
-| Voice-call phone number | Optional | A separate telephone number for voice calls. |
-| WhatsApp number | Optional | A separate WhatsApp contact number; neither telephone field is compulsory. |
-| Voice clip | Optional | An optional attachment using the same voice-clip feature as the main TalkToUs page. |
+| Enquiry reason | Mandatory | Select one of the six approved reasons. |
+| Other description — Please specify | Mandatory only when Other is selected | Nonblank after trimming; maximum 200 characters; visible character counter. |
+| Name | Mandatory | Nonblank after trimming; separate from surname. |
+| Surname | Mandatory | Nonblank after trimming; separate from name. |
+| Municipality / Organisation | Mandatory | Nonblank after trimming. |
+| Email address | Mandatory | Valid email format; the primary contact method. |
+| Voice-call phone number | Optional | Telephone format validation when supplied; separate from WhatsApp. |
+| WhatsApp number | Optional | Telephone format validation when supplied; separate from the voice-call number. |
+| Written message | Optional | Maximum 2,000 characters; visible character counter. |
+| Voice clip | Optional | Maximum 60 seconds; shared with the main page voice-clip feature. |
 
-- Replace the earlier combined **Full name** field with **Name** and **Surname**.
-- Name, surname and email remain required when the visitor selects **Provide feedback** or attaches a voice clip. There is no exception permitting these fields to be omitted for feedback.
-- Store name and surname separately. Keep the voice-call phone number and WhatsApp number separate; do not assume they are the same number.
-- Blank or whitespace-only values do not satisfy required text fields. Email must have a valid email format; format validation does not establish ownership of an address.
-- Exact validation limits and canonical field identifiers remain to be agreed. Do not invent a production schema from this table.
+These requirements apply to every enquiry reason, including feedback. A voice clip never removes the required reason, name, surname, organisation and email fields, or the conditional Other description.
 
-## 4. Enquiry reason and Other
+Do not add an extra mandatory message requirement. Exact additional text-length limits and production field identifiers remain to be designed; do not invent a production schema from this table. Email format validation does not prove ownership of an address. Phone-number format checks do not prove that the number exists or belongs to the visitor.
 
-Retain the six reviewed reason choices:
+## 4. Enquiry reasons, conditional Other and permitted combinations
+
+Retain these six options:
 
 1. Request a discussion.
 2. Request an iREPS demonstration.
@@ -57,21 +61,30 @@ Retain the six reviewed reason choices:
 5. Explore a business partnership.
 6. Other.
 
-When the visitor selects **Other**, reveal an additional text input so they can describe their reason. This is a distinct reason-description input, not a replacement for the main message field. Show this additional input only for **Other**.
+When Other is selected, reveal a separate input labelled **Please specify**, make it mandatory, reject blank or whitespace-only values, enforce a maximum of **200 characters** and display a character counter. This describes the enquiry reason and does not replace the written-message field.
 
-Whether the Other description is compulsory, its final label and its length limit remain to be settled. The free-text Other description is private enquiry content and must not be sent to analytics.
+Hide and deactivate this input when another reason is selected. Do not include an inactive Other description in an eventual submission payload. The description remains private enquiry content and must never be sent to analytics.
 
-The earlier draft's Municipality / Organisation field and written-message field remain design context. Their final requirements, limits and whether a voice clip can replace the written message are still to be agreed. A voice clip never removes the required name, surname and email fields.
+Written message and voice clip are independently optional. Permit every combination below when all mandatory and conditional fields are valid:
+
+| Written message | Voice clip | Submission permitted |
+| --- | --- | --- |
+| Provided | Not provided | Yes |
+| Not provided | Provided | Yes |
+| Provided | Provided | Yes |
+| Not provided | Not provided | Yes |
+
+Do not require at least one of text or voice. For example, a demonstration request may contain only the reason and mandatory contact/organisation information.
 
 ## 5. Optional shared voice clip
 
-- Include an optional voice-clip attachment area in the form.
+- Include an optional voice-clip attachment area in the form, showing the approved maximum duration of **60 seconds** and a recording control.
 - The form attachment and the main page's **Send Voice Clip** action use the same recording experience and audio handling. Do not design them as unrelated features.
 - Selecting a voice action does not itself submit the form. The visitor must deliberately submit their enquiry.
 - Request microphone access only after an explicit recording action, not merely because the page or form opened.
 - Keep the room's music and dialogue from interfering with microphone recording.
 - Store submitted audio privately, with its reference and relevant metadata in the Firestore enquiry record. Never place audio contents in analytics.
-- Recording controls, attachment review/removal, permitted file formats, duration and size limits, and whether existing audio files may be selected require the detailed recorder design. No particular limit or upload policy is approved by this file.
+- The maximum duration of 60 seconds is approved. Detailed recording/playback/removal/re-recording interactions, microphone permission handling, supported audio formats, file size limits and existing-file selection remain for the separate shared voice-recorder design exercise. Do not implement that recorder or present simulated audio as production recording in this form-design revision.
 
 ## 6. Draft preservation, submission and confirmation
 
@@ -85,7 +98,7 @@ Apply the preservation rule to the selected reason, Other description, identity/
 
 A successful enquiry with an attached voice clip requires the intended audio to be stored privately and linked to the enquiry successfully. Do not present a partial audio/message failure as complete success.
 
-The current draft proposes clearing the submitted draft after success and offering **Return to lounge**. Final success/failure wording, retry handling and detailed submission behaviour remain subject to design review.
+Clear the submitted draft following confirmed success and offer **Return to lounge**, subject to the agreed confirmation design. Final production success/failure wording and retry handling still require detailed design. The local HTML prototype must clearly label simulated success/failure, preserve drafts on simulated failure and must not send or persist real enquiry information.
 
 ## 7. Submission destination and access
 
@@ -142,7 +155,7 @@ The following view contents are in scope. The names below describe their purpose
 | View | Required contents |
 | --- | --- |
 | Overview | Website audience/page-view summaries and saved-enquiry totals for the selected period, enquiry-reason breakdowns and voice-attachment counts. |
-| Enquiries | A streaming register of submitted forms. Selecting an enquiry opens its submitted contact details, reason/Other description, message, optional private voice playback and available handling history. |
+| Enquiry Register | A streaming register of submitted forms. Selecting an enquiry opens its submitted contact details, reason/Other description, message, optional private voice playback and available handling history. |
 | Activity | Recent saved enquiries, authorised staff actions and notification activity, plus non-identifying summaries of website interactions. Distinguish operational audit events from website analytics. |
 | Website analytics | Popular pages, traffic sources, device categories and the measured journey through the reception movie, form opening, voice interaction, social clicks and confirmed submission. |
 | Notification delivery | Per-enquiry/per-channel delivery attempts, timestamps, outcomes and failures for email, WhatsApp and in-app notifications. |
@@ -188,11 +201,10 @@ Detailed event contracts and the website privacy/analytics configuration remain 
 - Owner recipient email address, WhatsApp number and in-app account; any additional alert recipients.
 - Email/WhatsApp sender configuration, selected WhatsApp integration, applicable templates and channel-specific delivery/retry policies. All three channels remain required from day one.
 - Detailed private TalkToUs screen/navigation design, metric definitions, reporting period controls, GA4 property/API access and analytics ingestion/freshness handling.
-- Whether the Other description is required; final labels and text-length limits.
-- Final Municipality / Organisation and written-message requirements, including the relationship between a written message and an optional voice clip.
-- Recorder controls, file selection, audio duration, file size and format limits.
+- Detailed shared recorder controls, file selection, microphone permissions, private storage handling, file size and supported formats. The 60-second duration limit is already approved.
 - Exact existing SMARS SPU / Admin role mapping and authorised scopes.
 - Firestore collection/schema, private audio references and the internal enquiry-handling workflow.
+- Additional text-length constraints and detailed production telephone validation beyond the agreed supplied-value format check.
 - Final privacy notice, retention arrangements, analytics configuration and submission-outcome wording.
 
 These open items must not be silently treated as owner-approved product behaviour.
@@ -201,6 +213,7 @@ These open items must not be silently treated as owner-approved product behaviou
 
 | Version | Date | Change |
 | --- | --- | --- |
+| 0.6 | 12 December 2026 | Applies the approved form update: mandatory reason/Other description (200 characters)/organisation, separate mandatory name/surname/email, optional formatted phone/WhatsApp numbers, optional written message (2,000 characters), optional shared voice clip (60 seconds), and all four text/voice combinations. Preserves notification, private UI, analytics and access rules. Uses an immutable versioned file and byte-identical current entry point. |
 | 0.5 | 12 December 2026 | Adds owner-approved day-one email, WhatsApp and in-app notifications for new enquiries only, reliable delivery records and the private TalkToUs enquiry/statistics/activity/analytics UI. Earlier revisions remain preserved in Git history. |
 | 0.4 | 12 December 2026 | Records the owner-confirmed iREPS office address: 7 Gold Reef Rd, Reef Business Park Suite 6C, Ormonde, Johannesburg, 2091. Removes the outstanding address-confirmation item; earlier revisions remain preserved in Git history. |
 | 0.3 | 12 December 2026 | Corrects the address requirement following owner clarification: display the SMARS office address as company contact information; remove the visitor office-address field. Exact address wording awaits owner confirmation. Earlier revisions remain preserved in Git history. |
