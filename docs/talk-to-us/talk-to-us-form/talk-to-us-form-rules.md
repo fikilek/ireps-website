@@ -1,17 +1,17 @@
 # iREPS TalkToUs Form — Rules
 
-**Version:** 0.4  
+**Version:** 0.5  
 **Date:** 12 December 2026  
 **Status:** Owner-confirmed form decisions, with outstanding design items identified below  
 **Location:** `C:\dev\ireps-website\docs\talk-to-us\talk-to-us-form\talk-to-us-form-rules.md`
 
 ## 1. Purpose and authority
 
-This document records the latest owner-directed rules for the TalkToUs enquiry form. Where an earlier form draft differs, the confirmed decisions here take precedence. Outstanding design items remain proposals and must be settled before production implementation.
+This document records the latest owner-directed rules for the TalkToUs enquiry form, submission notifications and private management UI, including website statistics, activity and analytics. Where an earlier form draft differs, the confirmed decisions here take precedence. Outstanding design items remain proposals and must be settled before production implementation.
 
-The existing v0.1 form design, HTML preview and mobile screenshot remain preserved. They predate the latest field decisions and must not be treated as an exact representation of these rules.
+The existing v0.1 form design, HTML preview and mobile screenshot remain preserved. They predate the latest field, notification and management UI decisions and must not be treated as an exact representation of these rules.
 
-The room continues to follow the [primary lounge image](../iREPS%20TalkToUs_%20Futuristic%20Lounge%20Connection.png) and [movie script v0.3](../talk-to-us-movie-script-v0.3.md). This file records form design; it does not authorise application implementation or deployment.
+The room continues to follow the [primary lounge image](../iREPS%20TalkToUs_%20Futuristic%20Lounge%20Connection.png) and [movie script v0.3](../talk-to-us-movie-script-v0.3.md). This file records the agreed design scope; it does not authorise application implementation or deployment.
 
 ## 2. Opening the form
 
@@ -96,7 +96,78 @@ The current draft proposes clearing the submitted draft after success and offeri
 - The internal enquiry register must stream authorised changes, in accordance with the shared iREPS live-list rule.
 - The collection name, canonical schema, submission endpoint, access-rule implementation and internal handling workflow remain to be designed. Record those decisions in the canonical iREPS rules and schemas before application implementation.
 
-## 8. Analytics and private enquiry content
+## 8. New-enquiry notifications — all three channels from day one
+
+The owner confirmed on 12 December 2026 that **email, WhatsApp and in-app notifications are all required from day one, for new enquiries only**. None of these channels is deferred to a later phase by this decision.
+
+### Trigger and recipients
+
+- Notify the owner when a new enquiry has been successfully saved to Firestore, including successful private storage/linking of any attached voice clip.
+- Notify for the first accepted submission of an enquiry only. Later edits, handling/status changes, reads, notification-delivery updates, background retries and unfinished drafts must not generate another new-enquiry alert.
+- A visitor retrying the same accepted submission must not create duplicate enquiries, inflate statistics or generate another set of notifications.
+- The required recipient is the owner through the configured owner email address, WhatsApp number and in-app account. Confirm these recipient details before implementation; do not infer them from the visitor's form fields or assume every authorised register user is an alert recipient.
+- Any additional recipients and their permissions require a separate owner decision.
+
+### Required channels
+
+| Channel | Day-one requirement |
+| --- | --- |
+| Email | Send an alert for each new enquiry to the approved recipient email address, with a secure link to open the enquiry. |
+| WhatsApp | Send an alert for the same new enquiry to the approved WhatsApp recipient using a configured business messaging integration. |
+| In-app | Create an unread notification/indicator in the signed-in iREPS application, with a direct link to the enquiry. |
+
+Keep external alerts brief: enquiry reason, received time, whether a voice attachment is present and a secure link. The full contact details, message and audio remain in the private register. Opening the link must enforce sign-in and the same enquiry access rules; possession of the link does not grant access.
+
+### Reliable saving and delivery
+
+- Saving the enquiry and recording durable notification work must be coordinated so a confirmed saved enquiry cannot be silently omitted from notification processing. Exact transaction, trigger and outbox design remains to be specified.
+- Delivery runs on the backend and must continue after the visitor closes the page. Browser-only notification sending does not satisfy this rule.
+- Visitor submission confirmation follows successful enquiry persistence; it does not have to wait for email or WhatsApp delivery.
+- Process each enquiry/recipient/channel combination with duplicate protection. Firestore events may be delivered more than once; do not assume exactly-once trigger execution.
+- Record delivery attempts, timestamps and outcomes separately for each channel. Failed alerts do not remove or invalidate the saved enquiry.
+- Retry only where safe. Record uncertain delivery outcomes rather than blindly resending and claiming delivery. Provider acceptance, confirmed delivery and user reading are different evidence; do not report one as another.
+- Show delivery failures or unresolved outcomes in the private UI so an authorised operator can see that attention is needed. Detailed retry policy and operator actions remain to be designed.
+- Day-one acceptance must verify all three channels under the approved configuration. Do not describe an email-only or two-channel implementation as meeting the agreed launch scope.
+
+Sender identities, recipient configuration, WhatsApp provider/business sender setup and applicable notification-template requirements remain implementation prerequisites to settle.
+
+## 9. Private TalkToUs UI — enquiries, statistics, activity and analytics
+
+The signed-in iREPS application at **app.ireps.co.za** must include a private TalkToUs management area combining submitted enquiries with website statistics, activity, analytics and notification delivery information. The public reception page must not expose this internal information.
+
+Access remains restricted to the owner's authorised SMARS SPU / Admin audience using verified existing role identifiers and scope rules. Enforce access on backend data and private audio as well as navigation. Viewing aggregate statistics must not bypass the approved audience restrictions.
+
+The following view contents are in scope. The names below describe their purpose; precise navigation labels, routes, layout and workflow actions still require detailed UI design.
+
+| View | Required contents |
+| --- | --- |
+| Overview | Website audience/page-view summaries and saved-enquiry totals for the selected period, enquiry-reason breakdowns and voice-attachment counts. |
+| Enquiries | A streaming register of submitted forms. Selecting an enquiry opens its submitted contact details, reason/Other description, message, optional private voice playback and available handling history. |
+| Activity | Recent saved enquiries, authorised staff actions and notification activity, plus non-identifying summaries of website interactions. Distinguish operational audit events from website analytics. |
+| Website analytics | Popular pages, traffic sources, device categories and the measured journey through the reception movie, form opening, voice interaction, social clicks and confirmed submission. |
+| Notification delivery | Per-enquiry/per-channel delivery attempts, timestamps, outcomes and failures for email, WhatsApp and in-app notifications. |
+
+### Statistics and data sources
+
+- **Firestore is authoritative for saved enquiries**, attachment counts and recorded handling/delivery activity. Count actual accepted enquiries, not Send clicks or notification jobs.
+- **Google Analytics 4 supplies website audience and behaviour reporting.** Cover the public website and the TalkToUs experience; do not mix development/testing activity or operational-app traffic into public website performance totals.
+- Present website visitors/users, sessions, page views, enquiry totals, enquiry reasons and measured interaction/completion trends where supported by the approved reporting configuration.
+- A voice clip attached to a written message is part of one enquiry, not a second enquiry.
+- Totals must represent the full authorised date range/query, not just the rows loaded in a paginated table.
+- Define each conversion/completion metric and its denominator before implementation. Do not divide all Firestore enquiries by a different GA4 measurement cohort and present the result as an exact conversion rate.
+- Display source, reporting period and data freshness for analytics panels. Website analytics and Firestore enquiry counts can differ because they measure different things and analytics collection/reporting is subject to the approved configuration.
+- GA4 recent-activity and processed reports are reporting data, not a promise of instantaneous tracking of every person or click. Show the latest available report time; do not present unavailable or failed reporting as zero activity.
+- Use consistent date filters and **Africa/Johannesburg (SAST)** reporting boundaries. Align the analytics property's reporting timezone as part of configuration verification.
+- Response-time, unanswered-enquiry and similar handling metrics require agreed staff workflow events. Do not infer a response from opening an enquiry, reading an alert or changing an unrelated field.
+
+### Streaming, privacy and implementation boundary
+
+- Enquiry, operational activity and in-app notification lists must stream authorised underlying changes automatically while open, following the iREPS live-list standard.
+- Analytics panels use the latest provider reporting data and must label its freshness. The reporting ingestion/refresh approach remains to be designed; this requirement does not approve polling as a substitute for streaming operational lists.
+- Present website activity as approved non-identifying measurements. Do not connect names, contact details, private messages, audio or enquiry identifiers to a visitor's analytics history.
+- The detailed screen design, metric definitions, GA4 property/API access, reporting credentials, data-ingestion approach, staff workflow and access tests remain to be agreed before implementation. The approved scope is one private area containing these capabilities, not a new public dashboard.
+
+## 10. Analytics and private enquiry content
 
 Measure interactions and confirmed outcomes separately. Form opening, form engagement, voice interaction, successful submission and failed submission are distinct events. Keep the existing event vocabulary aligned with the website's analytics design.
 
@@ -110,10 +181,13 @@ Do not send the following to analytics:
 
 Analytics may distinguish which of the two form-opening buttons was used using an approved non-personal source value. Do not emit successful-submission events before backend confirmation, or count a voice attachment as an additional enquiry merely because it accompanies a written message.
 
-Detailed event contracts and the website privacy/analytics configuration remain to be agreed.
+Detailed event contracts and the website privacy/analytics configuration remain to be agreed. Present the approved analytics and enquiry statistics within the private TalkToUs UI described in section 9.
 
-## 9. Outstanding design decisions
+## 11. Outstanding design decisions
 
+- Owner recipient email address, WhatsApp number and in-app account; any additional alert recipients.
+- Email/WhatsApp sender configuration, selected WhatsApp integration, applicable templates and channel-specific delivery/retry policies. All three channels remain required from day one.
+- Detailed private TalkToUs screen/navigation design, metric definitions, reporting period controls, GA4 property/API access and analytics ingestion/freshness handling.
 - Whether the Other description is required; final labels and text-length limits.
 - Final Municipality / Organisation and written-message requirements, including the relationship between a written message and an optional voice clip.
 - Recorder controls, file selection, audio duration, file size and format limits.
@@ -123,10 +197,11 @@ Detailed event contracts and the website privacy/analytics configuration remain 
 
 These open items must not be silently treated as owner-approved product behaviour.
 
-## 10. Revision history
+## 12. Revision history
 
 | Version | Date | Change |
 | --- | --- | --- |
+| 0.5 | 12 December 2026 | Adds owner-approved day-one email, WhatsApp and in-app notifications for new enquiries only, reliable delivery records and the private TalkToUs enquiry/statistics/activity/analytics UI. Earlier revisions remain preserved in Git history. |
 | 0.4 | 12 December 2026 | Records the owner-confirmed iREPS office address: 7 Gold Reef Rd, Reef Business Park Suite 6C, Ormonde, Johannesburg, 2091. Removes the outstanding address-confirmation item; earlier revisions remain preserved in Git history. |
 | 0.3 | 12 December 2026 | Corrects the address requirement following owner clarification: display the SMARS office address as company contact information; remove the visitor office-address field. Exact address wording awaits owner confirmation. Earlier revisions remain preserved in Git history. |
 | 0.2 | 11 December 2026 | Initially interpreted Office address as a visitor field. That interpretation was corrected by the owner and superseded by v0.3. |
