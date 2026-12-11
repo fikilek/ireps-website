@@ -4,7 +4,7 @@
 **Rules:** [v0.6](talk-to-us-form-rules-v0.6.md)  
 **Design:** [v0.2](talk-to-us-form-design-v0.2.md)  
 **Prototype:** [v0.2](talk-to-us-form-preview-v0.2.html)  
-**Rules/artifact content revision:** CONTENT_REVISION_PENDING
+**Rules/artifact content revision:** dbfb8ef0a6bc4c326930aa258e51da81c7f47ce9
 
 ## 1. Changes and scope
 
@@ -76,7 +76,7 @@ Screenshots are actual browser captures. PNG delivery files were converted from 
 - Current rules v0.6 versus current-rule entry point SHA-256: PASS.
 - Historical rule and v0.1 artifact checksums: PASS (table below).
 - Rules sections 7–10 compared against v0.5: preserved, with only the approved Enquiry Register wording replacing Enquiries.
-- Documentation links and README register: FINAL_LINK_CHECK_PENDING.
+- Documentation links and README register: PASS — current rules/design/preview register and all local documentation links verified.
 - Preview network/persistence audit: no fetch, XHR, WebSocket, beacon, Firebase, browser-storage, microphone or MediaRecorder calls. CSP blocks network connections and form actions; the form uses method=dialog and prevents default submission.
 - Local server log: static GET requests only, including an incidental missing favicon request. No form POST or enquiry upload occurred.
 - Browser page warning/error log: empty in the final checks.
@@ -149,6 +149,8 @@ The Other field requirement/label/200-character limit, organisation requirement,
 
 The README records the first Git revision containing the v0.6 rules/artifacts, avoiding a self-referential commit hash. The final publication revision is reported in the completion reply.
 
-FINAL_PUBLICATION_CHECK_PENDING
+The v0.6 rules/artifact content revision is dbfb8ef0a6bc4c326930aa258e51da81c7f47ce9 and the README records that same source revision. Final publication commit, GitHub main readback and post-cleanup root-hygiene results are reported in the completion reply after reconciliation.
+
+The primary C:\dev\ireps-website checkout already contained unrelated application modifications and untracked media before this task. They are preserved; a clean primary checkout is not claimed. This task uses an isolated documentation checkout and stages only the listed TalkToUs documentation/design artifacts.
 
 This documentation/design revision is ready for owner review. The next separate exercise is the shared TalkToUs Voice Clip Recorder; it has not been commenced.
