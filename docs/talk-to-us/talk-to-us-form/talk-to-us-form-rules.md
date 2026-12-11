@@ -1,6 +1,6 @@
 # iREPS TalkToUs Form — Rules
 
-**Version:** 0.3  
+**Version:** 0.4  
 **Date:** 12 December 2026  
 **Status:** Owner-confirmed form decisions, with outstanding design items identified below  
 **Location:** `C:\dev\ireps-website\docs\talk-to-us\talk-to-us-form\talk-to-us-form-rules.md`
@@ -21,11 +21,13 @@ The room continues to follow the [primary lounge image](../iREPS%20TalkToUs_%20F
 - Visitors can use the form without waiting for the cinematic introduction to finish.
 - Closing the form must not submit an enquiry.
 
-### SMARS office address
+### iREPS office address
 
-Display the **SMARS office address** as read-only company contact information alongside the TalkToUs form. It is the SMARS business location, not a visitor-address input.
+Display the **iREPS office address** as read-only company contact information alongside the TalkToUs form. The owner confirmed the address on 12 December 2026:
 
-Use the exact owner-approved address. Its wording is pending owner confirmation; no address is inferred from an email domain or an unverified source. The address belongs in the form's contact-information display, not in required visitor fields, visitor-field validation or submitted enquiry data.
+> 7 Gold Reef Rd, Reef Business Park Suite 6C, Ormonde, Johannesburg, 2091
+
+The address belongs in the form's contact-information display. It is not a visitor-address input and must not be added to required visitor fields, visitor-field validation or submitted enquiry data. Preserve this owner-approved address; line wrapping and spacing may be adapted for readability without changing its content.
 
 ## 3. Required identity and optional contact fields
 
@@ -112,7 +114,6 @@ Detailed event contracts and the website privacy/analytics configuration remain 
 
 ## 9. Outstanding design decisions
 
-- Exact owner-approved SMARS office address for the form's contact-information display.
 - Whether the Other description is required; final labels and text-length limits.
 - Final Municipality / Organisation and written-message requirements, including the relationship between a written message and an optional voice clip.
 - Recorder controls, file selection, audio duration, file size and format limits.
@@ -126,6 +127,7 @@ These open items must not be silently treated as owner-approved product behaviou
 
 | Version | Date | Change |
 | --- | --- | --- |
+| 0.4 | 12 December 2026 | Records the owner-confirmed iREPS office address: 7 Gold Reef Rd, Reef Business Park Suite 6C, Ormonde, Johannesburg, 2091. Removes the outstanding address-confirmation item; earlier revisions remain preserved in Git history. |
 | 0.3 | 12 December 2026 | Corrects the address requirement following owner clarification: display the SMARS office address as company contact information; remove the visitor office-address field. Exact address wording awaits owner confirmation. Earlier revisions remain preserved in Git history. |
 | 0.2 | 11 December 2026 | Initially interpreted Office address as a visitor field. That interpretation was corrected by the owner and superseded by v0.3. |
 | 0.1 | 11 December 2026 | First form-rules register: conditional Other input; separate required name/surname/email; optional voice-call phone and WhatsApp numbers; optional voice clip shared with the main page; preserved drafts and backend-confirmed success. |
