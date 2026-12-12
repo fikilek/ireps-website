@@ -4,7 +4,7 @@
 
 **Current rules: [v0.7 — Formal Rules Architecture](talk-to-us-form-rules-v0.7.md), submitted for owner review.**
 
-The unversioned [talk-to-us-form-rules.md](talk-to-us-form-rules.md) is the current entry point and is byte-for-byte identical to v0.7. The completed v0.6 business baseline remains preserved without regression. v0.7 formalises responsibilities; it does not authorise production implementation or commence a mockup.
+The unversioned [talk-to-us-form-rules.md](talk-to-us-form-rules.md) is the current entry point and is byte-for-byte identical to v0.7. The completed v0.6 business baseline remains preserved without regression. v0.7 formalises responsibilities and does not authorise production implementation. The owner's later instruction on 12 December 2026 separately authorised the private UI design exercise; its v0.2 prototype is linked below.
 
 ## Rules version register
 
@@ -34,11 +34,13 @@ See the [v0.7 verification and completion report](talk-to-us-form-verification-v
 
 ## Current documentation roadmap
 
-1. Review and accept v0.7.
-2. **Immediately after owner acceptance:** create the interactive private TalkToUs UI mockup covering Overview Dashboard, Enquiry Register, Activity, Website Analytics and Notification Delivery, following existing iREPS Web standards with realistic fictional data.
-3. Review/approve that mockup before production work. The separate recorder exercise and unresolved engineering decisions require their later instructions/design work.
+The owner explicitly authorised moving to UI design on 12 December 2026 after discussing the remaining decisions. Those decisions remain open; this instruction authorises the mockup, without being recorded as production acceptance.
 
-The [website roadmap v1.2](../../IREPS_3D_WEBSITE_DEVELOPMENT_ROADMAP.md) records the same sequence. Historical public design/report statements that put the recorder next remain unchanged and are superseded by this later owner instruction. No mockup, detailed recorder design, production code, schema/security changes, provider configuration, analytics activation, movie work or deployment is part of v0.7 documentation.
+1. Review the [interactive private TalkToUs UI v0.2](../talk-to-us-management-ui/talk-to-us-management-ui-mockup-v0.2.html): Overview, Enquiry Register, Activity, Website Analytics and Notification Delivery, using existing Web standards and fictional data.
+2. Refine and approve the rules and mockup before production work. See the [UI design/version register](../talk-to-us-management-ui/README.md) and its verification evidence.
+3. Address the separate recorder exercise and outstanding engineering decisions under their later instructions and required canonical rules/schema sequence.
+
+The [website roadmap v1.3](../../IREPS_3D_WEBSITE_DEVELOPMENT_ROADMAP.md) records this current position. Historical public design/report statements placing the recorder next remain unchanged and were superseded by the later UI-first instruction. The v0.7 rules documentation exercise and its historical report remain intact; the current UI proposal is a separate design artifact. No live application/backend, schema/security, provider, analytics, movie or deployment work is part of this mockup.
 
 ## Preserved public design and review artifacts
 

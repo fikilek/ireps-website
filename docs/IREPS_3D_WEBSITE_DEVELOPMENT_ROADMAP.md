@@ -2,7 +2,7 @@
 
 | Document record | Value |
 | --- | --- |
-| Version and status | 1.2 · Approved roadmap retained; owner-directed TalkToUs documentation sequence added, v0.7 awaiting review |
+| Version and status | 1.3 · Approved programme retained; owner-directed TalkToUs UI v0.2 ready for review, production unapproved |
 | Approval | 9 December 2026, by the iREPS owner, in “OWNER-APPROVED iREPS 3D WEBSITE DEVELOPMENT ROADMAP”, version 1.0, and “OWNER DECISION: iREPS DOMAIN ARCHITECTURE” |
 | Official first release | **iREPS 3D Website — Phase 1: Cinematic Launch Experience v1.0** |
 | Product | Intelligent Revenue Enhancement and Protection Solution |
@@ -144,21 +144,23 @@ Apply the workspace development workflow and **MFP-R001 — iREPS Movie and Film
 
 The public website uses approved demonstration material. Keep confidential municipal records, sensitive infrastructure details and operational application access outside the public experience.
 
-## TalkToUs documentation and private UI sequence — owner instruction, 12 December 2026
+## TalkToUs documentation and private UI sequence — owner instructions, 12 December 2026
 
-This section records the owner's later TalkToUs work sequence; it does not change the approved Phase 1 visitor journey, domain allocation or publication gates above.
+This section records the owner's later TalkToUs work sequence and explicit go-ahead for the UI exercise. The approved Phase 1 visitor journey, domain allocation and publication gates remain as recorded above.
 
 | Position | Deliverable / gate |
 | --- | --- |
-| Completed baseline | TalkToUs business rules v0.6 and public form design/prototype v0.2. Preserve their historical rules, designs, HTML, screenshots and verification reports unchanged. |
-| Current rules exercise | [Formal rules architecture v0.7](talk-to-us/talk-to-us-form/talk-to-us-form-rules-v0.7.md): FORM RULES, CLOUD FUNCTION RULES and UI RULES, with shared business requirements, stable identifiers, traceability and measurable acceptance criteria. Submitted for owner review; no production implementation. |
-| Immediately after v0.7 acceptance | **Interactive private TalkToUs UI mockup** within the app.ireps.co.za product context: Overview Dashboard, Enquiry Register, Activity, Website Analytics and Notification Delivery. Follow existing iREPS Web visual/interaction standards, use realistic fictional data and demonstrate source/freshness, selected periods, loading/empty/error states and access boundaries. No live enquiry/provider/analytics connections. |
-| Mockup review | Obtain owner review and approval of the five-view mockup. Do not invent enquiry states, assignment/response workflows or production navigation merely to fill a screen. |
-| Separate later work | Shared voice-recorder design/development and other unresolved architecture/provider/validation decisions await separate instruction. Production work starts only after the rules and UI mockup are reviewed and approved, with remaining prerequisites resolved and canonical rules then schemas updated in the workspace workflow order. |
+| Completed baseline | TalkToUs business rules v0.6 and public form design/prototype v0.2. Their historical rules, designs, HTML, screenshots and verification reports remain unchanged. |
+| Rules baseline | [Formal rules architecture v0.7](talk-to-us/talk-to-us-form/talk-to-us-form-rules-v0.7.md): FORM RULES, CLOUD FUNCTION RULES and UI RULES with shared requirements, identifiers, traceability and acceptance criteria. Preserved unchanged; no production acceptance inferred. |
+| Current private UI design | Following the owner's explicit request to move into UI design, [interactive management mockup v0.2](talk-to-us/talk-to-us-management-ui/talk-to-us-management-ui-mockup-v0.2.html) is ready for review. Covers Overview, Enquiry Register, Activity, Website Analytics and Notification Delivery, using existing Web patterns and realistic fictional data. The supplied ChatGPT v0.1 is preserved as reference. |
+| Next review | Owner reviews/refines the five-view design, information priority, filters, details, evidence and responsive behaviour. Do not invent enquiry assignment/lifecycle, response metrics or retry policy merely to fill a screen. |
+| Separate later work | Shared recorder and unresolved architecture/provider/validation/privacy decisions await their separate design work. Production starts only after rules/mockup approval and relevant prerequisites, followed by canonical rules, schemas and the workspace implementation/release sequence. |
 
-The old public form design/verification reports mention the voice recorder as the next exercise. Leave those historical files unchanged. This later instruction supersedes their sequence: **the private five-view UI mockup is next, after owner acceptance of v0.7**. The current task does not commence that mockup, detailed recorder design, application/backend code, schema/security changes, service setup, analytics activation, movie production or deployment.
+The older public form design/reports mention the recorder as the next exercise; their bytes remain unchanged. The later owner instruction selected the private UI mockup next and subsequently authorised it. The v0.7 rules-only exercise remains historical evidence; this current mockup is a separate design proposal.
 
-See the [current form documentation register](talk-to-us/talk-to-us-form/README.md) and [v0.7 traceability and verification](talk-to-us/talk-to-us-form/talk-to-us-form-verification-v0.7.md).
+No live Firebase, authentication, reporting, storage, messaging or microphone integration, detailed recorder design, schema/security change, movie production or deployment is included.
+
+See the [UI review/version register](talk-to-us/talk-to-us-management-ui/README.md), [UI verification](talk-to-us/talk-to-us-management-ui/talk-to-us-management-ui-verification-v0.2.md) and [form rules register](talk-to-us/talk-to-us-form/README.md).
 
 ## Change history
 
@@ -181,3 +183,4 @@ See the [current form documentation register](talk-to-us/talk-to-us-form/README.
 | 1.1 | 10 December 2026 | Adopted the seven Academy chapters, chapter labels without visible card numbering, and progressive addition of approved ribbon artwork. |
 | 1.1 | 10 December 2026 | Restored the original symbols on all 60 cards and adopted fresh, click-to-open infographics for the next refinement. |
 | 1.2 | 12 December 2026 | Records the owner-directed TalkToUs sequence: formal rules v0.7 review, then the five-view interactive private UI mockup immediately after acceptance. Historical reports remain unchanged; production work waits for rules and mockup approval. |
+| 1.3 | 12 December 2026 | Records the owner's explicit go-ahead for private TalkToUs UI design and the five-view interactive v0.2 review proposal, with the supplied v0.1 preserved. Rules/open decisions remain intact; no production approval or deployment. |
