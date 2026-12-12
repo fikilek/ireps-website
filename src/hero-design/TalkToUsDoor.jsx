@@ -18,8 +18,19 @@ export default function TalkToUsDoor({ reducedMotion }) {
     };
   }, [showMovie]);
 
+  function enterDoor(event) {
+    // The film and hero can share /. Give this history entry the hero's permalink
+    // so Back returns here even when the browser has discarded the page.
+    if (window.location.pathname === "/" && !event.defaultPrevented &&
+        !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+      const heroUrl = new URL(window.location.href);
+      heroUrl.pathname = "/hero-design";
+      window.history.replaceState(window.history.state, "", heroUrl);
+    }
+  }
+
   return (
-    <a className="temporary-hero__door" href="/talk-to-us" aria-label="Talk to Us">
+    <a className="temporary-hero__door" href="/talk-to-us" aria-label="Talk to Us" onClick={enterDoor}>
       {showMovie ? (
         <video ref={videoRef} aria-hidden="true" tabIndex={-1} muted loop playsInline
           preload="auto" disablePictureInPicture disableRemotePlayback onError={() => setFailed(true)}>
