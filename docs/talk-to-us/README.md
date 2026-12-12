@@ -9,30 +9,35 @@ Version 0.3 incorporates the owner's visual-reference and interaction correction
 
 ## Movie implementation plan
 
-**Current:** [Movie Implementation Plan v0.2](talk-to-us-movie-implementation-plan-v0.2.md). The owner selected Replicate and the established `wan-video/wan-2.2-i2v-fast` browser workflow as primary, Blender where exact geometry/camera/compositing is required, and FFmpeg for assembly. Higgsfield remains reserve; fal and local ComfyUI/Wan are parked. Unchanged script v0.3 governs the main scene order, dialogue and separate seating.
+**Current:** [Movie Implementation Plan v0.3](talk-to-us-movie-implementation-plan-v0.3.md). The [owner's Scene 00 approval](scene-00/scene-00-owner-approval-2026-12-12.md) accepts the entrance picture/placement and a roughly 12-second fixed-camera cycle with **automatic double sliding glass doors**. Left panel slides left; right panel slides right. Active Scene 00 uses fade-in → approach → automatic opening/walk-in → fade-out, replacing the historical knock/manual-opening teaser.
 
-The plan adds Scene 00 and an eight-scene / three-movie production register. It covers the entrance, approximately 40-second main opening and proposed continuous 60-second / 24 fps lounge orbit. A real orbit needs controlled room geometry and a full camera proof; independent AI clips do not establish it.
+The current delivery is exclusively the [Slot 00-B visual production-reference packet v0.1](scene-00/slot-00b-v0.1/README.md): clean entrance, proposed visitor, starting/intended ending compositions, exact prompt, proposed settings/source duration, current cost and preservation method. **Stop after presentation; no Replicate generation, website implementation or deployment is authorised.**
 
 | Plan version | First content Git revision | Position |
 | --- | --- | --- |
-| [v0.2](talk-to-us-movie-implementation-plan-v0.2.md) | 486c082669c759e8e6c320a20bdb8dde2b772803 | Current owner-selected production strategy, Scene 00 review and recovered workflow. Paid generation and production integration remain on hold. |
-| [v0.1](talk-to-us-movie-implementation-plan-v0.1.md) | dcdae37c944f646bdb99456d431f98928602977e | Preserved historical proposal, unchanged. |
+| [v0.3](talk-to-us-movie-implementation-plan-v0.3.md) | f1077a3f07a46549b58016bbf9f99a15add83110 | Current owner-approved creative direction; B references pending review and explicit one-test authority. |
+| [v0.2](talk-to-us-movie-implementation-plan-v0.2.md) | 486c082669c759e8e6c320a20bdb8dde2b772803 | Preserved historical production plan / initial Scene 00 teaser, unchanged. |
+| [v0.1](talk-to-us-movie-implementation-plan-v0.1.md) | dcdae37c944f646bdb99456d431f98928602977e | Preserved first proposal, unchanged. |
 
-SHA-256: v0.2 **32292C35056F6467FEBB369B0AF71E44612313E53E933A0F5D40E8ABF99B6DA2**; v0.1 **575BB710724E09EE02DB0E9B5E4A782E603FB4D28780298F2863A3F0123A388F**. First-content revision and checksum are recorded in this later register commit to avoid circular self-references.
+SHA-256: v0.3 **26B3421C25586FBC6D19963251E4E8E5031443A89ECC49AF2955E261B4B49CEF**; v0.2 **32292C35056F6467FEBB369B0AF71E44612313E53E933A0F5D40E8ABF99B6DA2**; v0.1 **575BB710724E09EE02DB0E9B5E4A782E603FB4D28780298F2863A3F0123A388F**. This later register commit records first-content revisions/hashes without circular self-references.
 
-### Scene 00 — entry-point review v0.1
+Replicate / wan-video/wan-2.2-i2v-fast remains primary, Blender supplies precise geometry/camera/compositing where needed, and FFmpeg supplies assembly. Higgsfield remains reserve; fal/local ComfyUI/Wan remain parked. Script v0.3 and its main scene order, exact dialogue, separate seating and official space-logo wall are unchanged. Scene 00 remains separate from the main opening and continuous 360-degree lounge orbit.
 
-At the owner's request to implement the entry point first, the [interactive entrance review](scene-00/entry-point-review-v0.1.html) places the glass/brushed-metal/teal reference above the existing carousel controls, using the actual official cube artwork. It provides a phone proposal, adjustable width, whole-area inspection, motion controls and three blocking diagrams. Existing hero components are preserved as reference pixels; this standalone design is not a production route or a generated visitor animation.
+### Scene 00 — active design and review references
 
-The [design / first-shot handoff](scene-00/scene-00-entry-point-design-v0.1.md) contains the prepared 00-A prompt, recovered settings, current observed US$0.11 base / 720p test price, character continuity and slot-by-slot acceptance sequence. The [verification report](scene-00/scene-00-entry-point-verification-v0.1.md), [reference manifest](scene-00/reference-manifest-v0.1.json) and [desktop](scene-00/previews/entry-point-desktop-v0.1.jpg) / [compact](scene-00/previews/entry-point-phone-v0.1.jpg) captures preserve the review evidence.
+The [active entry design v0.2](scene-00/scene-00-entry-point-design-v0.2.md) records A fade-in 0–2 s, B approach 2–5 s, C sliding opening and entry 5–10 s, D fade-out 10–12 s. The [placement mockup v0.1](scene-00/entry-point-review-v0.1.html) is the accepted view/placement and stays byte-for-byte unchanged; its older knock storyboard and [design v0.1](scene-00/scene-00-entry-point-design-v0.1.md) remain historical. Mockup first content **486c082669c759e8e6c320a20bdb8dde2b772803**; HTML SHA-256 **17E82FA367180EF68BD94EEDFD2CAAEA4AC564D5A315A6BB49B61B02B179744A**.
 
-Review HTML first content: **486c082669c759e8e6c320a20bdb8dde2b772803**; SHA-256 **17E82FA367180EF68BD94EEDFD2CAAEA4AC564D5A315A6BB49B61B02B179744A**. No walking/knock/open-door footage has been generated, no credits consumed and no purchase or new integration made. The next production prerequisite is the reviewed standing-visitor/closed-door starting plate and explicit authority for one 00-A test.
+The B packet's [clean plate](scene-00/slot-00b-v0.1/assets/entrance-clean-official-v0.1.png), [visitor continuity board](scene-00/slot-00b-v0.1/assets/visitor-continuity-board-v0.1.png), [start/end board](scene-00/slot-00b-v0.1/assets/slot-00b-start-end-board-v0.1.png), [exact prompts/settings](scene-00/slot-00b-v0.1/prompts-and-settings.json) and [preservation evidence](scene-00/slot-00b-v0.1/composition-verification.json) are ready for owner review. These new assets are proposals, not accepted video frames. Still preparation used the built-in image tool and controlled FFmpeg compositing; no Replicate job was submitted.
+
+Packet first content: **f1077a3f07a46549b58016bbf9f99a15add83110**. Its 21 files have a [SHA-256 package ledger](scene-00/slot-00b-v0.1/DIGESTS.sha256), ledger SHA-256 **92E024423A7549B2A5F4584BF68B0BD5CC8FB4EF9DECC17AFD2ECB7CA7A77F2F**. This is content integrity, not digital-signature authentication.
+
+The proposed test is 720p / 81 frames / 16 fps, approximately 5.0625 seconds raw for a reviewed three-second edit, quoted at US$0.11 per base / 720p output on 12 December 2026. The optional ending-image conditioning is clearly marked as new to the recovered recipe and unproven for this shot. Reference/prompt/settings/cost approval and explicit generation authority must precede one B test; no automatic retry or dependent C generation. Website work remains a later authorised exercise.
 
 ### Recovered proven workflow
 
-All [seven original Replicate outputs and exact recipes](production-reference/replicate-recovery-v0.1/README.md) are preserved with fresh ffprobe metadata and a verified SHA-256 ledger. Each contains 81 H.264 frames at 16 fps, 5.0625 seconds, no audio; six are 1280 × 720 and one is 1264 × 720. The existing browser route is usable without creating an API integration. Recovery does not establish dialogue/lip-sync or full-orbit capability.
+All [seven original Replicate outputs and exact recipes](production-reference/replicate-recovery-v0.1/README.md) remain preserved with ffprobe metadata and verified SHA-256 ledger. They are 81 H.264 frames at 16 fps, 5.0625 seconds, no audio; six 1280 × 720 and one 1264 × 720. The existing browser route requires no new API integration. This recovery does not by itself establish dialogue/lip sync or full-orbit capability.
 
-Plan, script, public form and private UI versions remain independent. Historical versioned files remain unchanged. This work creates no backend, enquiry schema, notification/analytics implementation or production website route.
+Plan, script, form and UI versions remain independent. All prior versioned assets remain unchanged. No backend, schema, notification, analytics, private UI or public form implementation is included.
 
 ## Visual references and agreed behaviour
 
