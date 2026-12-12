@@ -1,0 +1,501 @@
+{
+  "date": "2026-12-12",
+  "rules": "0.7",
+  "design": "0.2",
+  "checks": [
+    {
+      "check": "Default table and totals",
+      "result": "PASS",
+      "evidence": "5 visible rows; both pagers show 1–5 of 15; full-query metric 15"
+    },
+    {
+      "check": "Next page synchronises both pagers",
+      "result": "PASS",
+      "evidence": [
+        "Showing 6–10 of 15 rows",
+        "Showing 6–10 of 15 rows"
+      ]
+    },
+    {
+      "check": "Last page and disabled Next",
+      "result": "PASS",
+      "evidence": {
+        "counts": [
+          "Showing 11–15 of 15 rows",
+          "Showing 11–15 of 15 rows"
+        ],
+        "next": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "check": "Page size synchronises and resets",
+      "result": "PASS",
+      "evidence": {
+        "colour": "rgb(0, 0, 0)",
+        "options": [
+          "5",
+          "10",
+          "25",
+          "50",
+          "100"
+        ],
+        "placeholder": "rgb(0, 0, 0)",
+        "rows": 10,
+        "sizes": [
+          "10",
+          "10"
+        ]
+      }
+    },
+    {
+      "check": "Shared page-size options",
+      "result": "PASS",
+      "evidence": [
+        "5",
+        "10",
+        "25",
+        "50",
+        "100"
+      ]
+    },
+    {
+      "check": "Search text and placeholder are black",
+      "result": "PASS",
+      "evidence": {
+        "colour": "rgb(0, 0, 0)",
+        "options": [
+          "5",
+          "10",
+          "25",
+          "50",
+          "100"
+        ],
+        "placeholder": "rgb(0, 0, 0)",
+        "rows": 10,
+        "sizes": [
+          "10",
+          "10"
+        ]
+      }
+    },
+    {
+      "check": "Visible person sort and semantic direction",
+      "result": "PASS",
+      "evidence": {
+        "people": [
+          "Amina Example",
+          "Amina Fiction",
+          "Amina Sample",
+          "Ayanda Demo",
+          "Kabelo Example"
+        ],
+        "sort": "ascending"
+      }
+    },
+    {
+      "check": "Other filter updates complete-query count",
+      "result": "PASS",
+      "evidence": {
+        "count": "2",
+        "rows": 2
+      }
+    },
+    {
+      "check": "Details preserve required and conditional fields",
+      "result": "PASS",
+      "evidence": [
+        "Enquiry reason",
+        "Received",
+        "Please specify",
+        "Name",
+        "Surname",
+        "Municipality / Organisation",
+        "Email address",
+        "Voice-call number",
+        "WhatsApp number"
+      ]
+    },
+    {
+      "check": "Voice clip is an explicit synthetic playable sample",
+      "result": "PASS",
+      "evidence": {
+        "controls": true,
+        "duration": 7.424036
+      }
+    },
+    {
+      "check": "Escape closes details and restores the entry focus",
+      "result": "PASS",
+      "evidence": {
+        "focus": "TTU-DEMO-0084",
+        "open": false
+      }
+    },
+    {
+      "check": "All four approved content combinations are represented",
+      "result": "PASS",
+      "evidence": [
+        {
+          "combination": "Text only",
+          "count": 11,
+          "rows": 5
+        },
+        {
+          "combination": "Voice only",
+          "count": 1,
+          "rows": 1
+        },
+        {
+          "combination": "Text + voice",
+          "count": 1,
+          "rows": 1
+        },
+        {
+          "combination": "Contact only",
+          "count": 2,
+          "rows": 2
+        }
+      ]
+    },
+    {
+      "check": "No-results state is distinct and pagination is hidden",
+      "result": "PASS",
+      "evidence": {
+        "pagers": 0,
+        "count": "0"
+      }
+    },
+    {
+      "check": "Today distinguishes unavailable GA4 from saved enquiries",
+      "result": "PASS",
+      "evidence": {
+        "enquiries": "2",
+        "notice": "Fictional snapshot · 12 Dec 2026 · 10:00 SAST. GA4 processed sample is not yet available for today. NAv is not zero activity.",
+        "range": " 12 Dec – 12 Dec 2026",
+        "users": "NAv"
+      }
+    },
+    {
+      "check": "Last-30-day SAST reporting window",
+      "result": "PASS",
+      "evidence": {
+        "enquiries": "84",
+        "range": " 13 Nov – 12 Dec 2026"
+      }
+    },
+    {
+      "check": "Voice completion is a subset of accepted submissions",
+      "result": "PASS",
+      "evidence": {
+        "accepted": 25,
+        "withVoice": 1
+      }
+    },
+    {
+      "check": "Analytics week grouping",
+      "result": "PASS",
+      "evidence": "week"
+    },
+    {
+      "check": "Analytics month grouping",
+      "result": "PASS",
+      "evidence": "month"
+    },
+    {
+      "check": "Analytics day grouping",
+      "result": "PASS",
+      "evidence": "day"
+    },
+    {
+      "check": "Website activity has no correspondence join identifiers",
+      "result": "PASS",
+      "evidence": "Aggregate website summary is separated from the operational audit"
+    },
+    {
+      "check": "All three notification channels are present",
+      "result": "PASS",
+      "evidence": [
+        "Email",
+        "WhatsApp",
+        "In-app"
+      ]
+    },
+    {
+      "check": "Channel filter retains full-query pagination",
+      "result": "PASS",
+      "evidence": {
+        "counts": [
+          "Showing 1–5 of 15 rows",
+          "Showing 1–5 of 15 rows"
+        ],
+        "ids": [
+          "TTU-DEMO-0084|Email",
+          "TTU-DEMO-0083|Email",
+          "TTU-DEMO-0082|Email",
+          "TTU-DEMO-0081|Email",
+          "TTU-DEMO-0080|Email"
+        ]
+      }
+    },
+    {
+      "check": "Read-only retry history keeps distinct attempts",
+      "result": "PASS",
+      "evidence": "Two delivery attempts; acceptance and delivered evidence retained separately"
+    },
+    {
+      "check": "Uncertain delivery is visible without a resend control",
+      "result": "PASS",
+      "evidence": "TTU-DEMO-0083|WhatsApp"
+    },
+    {
+      "check": "Local arrival updates the open overview without reload",
+      "result": "PASS",
+      "evidence": "16"
+    },
+    {
+      "check": "One local enquiry creates one record for each channel",
+      "result": "PASS",
+      "evidence": {
+        "channels": [
+          "Email",
+          "In-app",
+          "WhatsApp"
+        ],
+        "labels": [
+          "Showing 1–3 of 3 rows",
+          "Showing 1–3 of 3 rows"
+        ],
+        "rows": 3
+      }
+    },
+    {
+      "check": "GA4 failure leaves accepted enquiries intact",
+      "result": "PASS",
+      "evidence": {
+        "accepted": "16",
+        "ga": [
+          "NAv",
+          "NAv",
+          "NAv",
+          "NAv"
+        ]
+      }
+    },
+    {
+      "check": "Loading display across all five views",
+      "result": "PASS",
+      "evidence": [
+        {
+          "view": "Overview",
+          "pass": true
+        },
+        {
+          "view": "Enquiry Register",
+          "pass": true
+        },
+        {
+          "view": "Activity",
+          "pass": true
+        },
+        {
+          "view": "Website Analytics",
+          "pass": true
+        },
+        {
+          "view": "Notification Delivery",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "check": "No enquiry data display across all five views",
+      "result": "PASS",
+      "evidence": [
+        {
+          "view": "Overview",
+          "pass": true
+        },
+        {
+          "view": "Enquiry Register",
+          "pass": true
+        },
+        {
+          "view": "Activity",
+          "pass": true
+        },
+        {
+          "view": "Website Analytics",
+          "pass": true
+        },
+        {
+          "view": "Notification Delivery",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "check": "Access restricted display across all five views",
+      "result": "PASS",
+      "evidence": [
+        {
+          "view": "Overview",
+          "pass": true
+        },
+        {
+          "view": "Enquiry Register",
+          "pass": true
+        },
+        {
+          "view": "Activity",
+          "pass": true
+        },
+        {
+          "view": "Website Analytics",
+          "pass": true
+        },
+        {
+          "view": "Notification Delivery",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "check": "Bounded table controls and headings remain pinned",
+      "result": "PASS",
+      "evidence": {
+        "boxTop": 252.4875030517578,
+        "controlsBottom": 303.0875053405762,
+        "controlsTop": 253.2875061035156,
+        "headingTop": 303.2875061035156,
+        "rows": 84,
+        "scrollTop": 497.6000061035156
+      }
+    },
+    {
+      "check": "Mobile navigation Escape restores focus",
+      "result": "PASS",
+      "evidence": {
+        "focus": "menu",
+        "open": false
+      }
+    },
+    {
+      "check": "Five views fit the 390-pixel viewport",
+      "result": "PASS",
+      "evidence": [
+        {
+          "view": "Overview",
+          "document": 390,
+          "heading": "TalkToUs Overview",
+          "menu": false,
+          "width": 390
+        },
+        {
+          "view": "Enquiry Register",
+          "document": 375,
+          "heading": "Enquiry Register",
+          "menu": false,
+          "width": 390
+        },
+        {
+          "view": "Activity",
+          "document": 375,
+          "heading": "Activity",
+          "menu": false,
+          "width": 390
+        },
+        {
+          "view": "Website Analytics",
+          "document": 375,
+          "heading": "Website Analytics",
+          "menu": false,
+          "width": 390
+        },
+        {
+          "view": "Notification Delivery",
+          "document": 375,
+          "heading": "Notification Delivery",
+          "menu": false,
+          "width": 390
+        }
+      ]
+    },
+    {
+      "check": "Mobile table scrolls inside its region and synchronises rails",
+      "result": "PASS",
+      "evidence": {
+        "client": 303,
+        "rail": 19.200000762939453,
+        "scrollWidth": 1000,
+        "table": 19.200000762939453
+      }
+    },
+    {
+      "check": "Mobile enquiry detail stays within the viewport",
+      "result": "PASS",
+      "evidence": {
+        "close": 346,
+        "open": true,
+        "viewport": 390,
+        "width": 390.3999938964844
+      }
+    },
+    {
+      "check": "Preview has no external element URLs and disallows connections",
+      "result": "PASS",
+      "evidence": {
+        "externalElements": [],
+        "policy": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src data:; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"
+      }
+    },
+    {
+      "check": "No page console warnings or errors",
+      "result": "PASS",
+      "evidence": []
+    }
+  ],
+  "mobile": [
+    {
+      "view": "Overview",
+      "document": 390,
+      "heading": "TalkToUs Overview",
+      "menu": false,
+      "width": 390
+    },
+    {
+      "view": "Enquiry Register",
+      "document": 375,
+      "heading": "Enquiry Register",
+      "menu": false,
+      "width": 390
+    },
+    {
+      "view": "Activity",
+      "document": 375,
+      "heading": "Activity",
+      "menu": false,
+      "width": 390
+    },
+    {
+      "view": "Website Analytics",
+      "document": 375,
+      "heading": "Website Analytics",
+      "menu": false,
+      "width": 390
+    },
+    {
+      "view": "Notification Delivery",
+      "document": 375,
+      "heading": "Notification Delivery",
+      "menu": false,
+      "width": 390
+    }
+  ],
+  "roundingTolerancePixels": 1,
+  "console": [],
+  "html_sha256": "DB36753FB77A088E7CBDCE0163A43DEA65A76966B742C4B2D2D1315CC0645E48",
+  "integration_scope": "Fictional local UI only; no backend/auth/analytics/provider tests."
+}
