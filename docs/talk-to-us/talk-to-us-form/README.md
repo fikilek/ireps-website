@@ -2,51 +2,74 @@
 
 ## Current rules
 
-**Current rules: [v0.6](talk-to-us-form-rules-v0.6.md).**
+**Current rules: [v0.7 — Formal Rules Architecture](talk-to-us-form-rules-v0.7.md), submitted for owner review.**
 
-The unversioned [talk-to-us-form-rules.md](talk-to-us-form-rules.md) remains the current-rules entry point and contains the same text as the current versioned rules file.
+The unversioned [talk-to-us-form-rules.md](talk-to-us-form-rules.md) is the current entry point and is byte-for-byte identical to v0.7. The completed v0.6 business baseline remains preserved without regression. v0.7 formalises responsibilities; it does not authorise production implementation or commence a mockup.
 
 ## Rules version register
 
 | Version | Source commit | Position |
 | --- | --- | --- |
-| [v0.6](talk-to-us-form-rules-v0.6.md) | `dbfb8ef` | Current: approved form requirements and submission combinations; design/prototype v0.2. |
+| [v0.7](talk-to-us-form-rules-v0.7.md) | `62162fb` | Current: FORM RULES, CLOUD FUNCTION RULES and UI RULES; shared business contract, stable document-scoped IDs, acceptance criteria and traceability; owner review pending. |
+| [v0.6](talk-to-us-form-rules-v0.6.md) | `dbfb8ef` | Historical completed business baseline: approved form requirements/submission combinations and public design/prototype v0.2; preserved unchanged. |
 | [v0.5](talk-to-us-form-rules-v0.5.md) | `a5fda9d` | Historical: day-one notification channels and private statistics/activity/analytics UI. |
 | [v0.4](talk-to-us-form-rules-v0.4.md) | `ee0af16` | Historical: owner-confirmed iREPS office address. |
 | [v0.3](talk-to-us-form-rules-v0.3.md) | `04910d9` | Historical: office address corrected to company contact information. |
 | [v0.2](talk-to-us-form-rules-v0.2.md) | `7c9f6cf` | Historical: visitor-address interpretation, subsequently corrected in v0.3. |
 | [v0.1](talk-to-us-form-rules-v0.1.md) | `69bf33f` | Historical: first form-rules register. |
 
-Historical v0.1–v0.5 snapshots were recovered from their original Git blobs and remain unchanged. Their original version headers and metadata are preserved. The Source commit column identifies the first revision containing each rules version; the v0.6 content revision is dbfb8ef0a6bc4c326930aa258e51da81c7f47ce9.
+The Source commit column records the first revision containing that rules version. The v0.7 content revision is **62162fbce9478c33d4e16038d7b21c56f59e04c9**; the register is committed subsequently to avoid a self-referential commit hash. The completed v0.6 content revision is `dbfb8ef0a6bc4c326930aa258e51da81c7f47ce9`, with publication `9fa78bb26dd7d942b45bf888ac782fe9f88e1d1a`. Historical v0.1–v0.5 snapshots were recovered from their original Git blobs; all v0.1–v0.6 files remain unchanged.
 
-## Current design and review artifacts
+## v0.7 rule register and review
+
+| Component | Stable document-scoped IDs | Coverage |
+| --- | --- | --- |
+| FORM RULES | FORM-001–FORM-016 | Common entry, fields/reasons/Other, matching immediate validation, optional text/voice, drafts, safe send/receipt/retry, accessibility, office details, privacy and events. |
+| CLOUD FUNCTION RULES | CF-001–CF-020 | Authoritative validation/abuse control, persistence/private audio, idempotency/recovery, durable day-one notifications, security/isolation and protected reporting. |
+| UI RULES | UI-001–UI-012 | The five private views (UI-01–UI-05), existing Web patterns, authorised streams, SAST periods, truthful metrics/freshness, display conditions and privacy. |
+
+All **48 rules** contain their basis, responsible component, requirement, expected behaviour, measurable acceptance criteria and dependencies. Shared business-contract anchors prevent client/backend drift. Rules section 10 maps all 12 v0.6 sections to v0.7 responsibilities and future acceptance checks; section 7 records canonical dependencies/conflicts and section 8 lists unresolved decisions. These document-scoped IDs do not replace existing global iREPS rule identifiers.
+
+See the [v0.7 verification and completion report](talk-to-us-form-verification-v0.7.md) for checksums, preserved-file ledger, scope and review prerequisites.
+
+## Current documentation roadmap
+
+1. Review and accept v0.7.
+2. **Immediately after owner acceptance:** create the interactive private TalkToUs UI mockup covering Overview Dashboard, Enquiry Register, Activity, Website Analytics and Notification Delivery, following existing iREPS Web standards with realistic fictional data.
+3. Review/approve that mockup before production work. The separate recorder exercise and unresolved engineering decisions require their later instructions/design work.
+
+The [website roadmap v1.2](../../IREPS_3D_WEBSITE_DEVELOPMENT_ROADMAP.md) records the same sequence. Historical public design/report statements that put the recorder next remain unchanged and are superseded by this later owner instruction. No mockup, detailed recorder design, production code, schema/security changes, provider configuration, analytics activation, movie work or deployment is part of v0.7 documentation.
+
+## Preserved public design and review artifacts
+
+The current public form design remains **v0.2**, based on the completed v0.6 business requirements. Its independent design version has not changed:
 
 - [Form design v0.2](talk-to-us-form-design-v0.2.md).
 - [Interactive local preview v0.2](talk-to-us-form-preview-v0.2.html).
 - [Desktop screenshot](talk-to-us-form-desktop-check-v0.2.png).
 - [Mobile initial view](talk-to-us-form-mobile-check-v0.2.png).
 - [Mobile lower view and office address](talk-to-us-form-mobile-footer-check-v0.2.png).
-- [Verification, SHA-256 checks and completion report](talk-to-us-form-verification-v0.2.md).
+- [Historical v0.2 verification report](talk-to-us-form-verification-v0.2.md).
 
 The preview is local-only. It uses synthetic outcome/attachment simulations and does not send enquiries, record audio, access Firestore, activate analytics or deliver notifications. Open the HTML from this folder; the original lounge image is its relative visual reference.
 
-## Preserved design artifacts
-
-[Design v0.1](talk-to-us-form-design-v0.1.md), [preview v0.1](talk-to-us-form-preview-v0.1.html) and the [original mobile screenshot](talk-to-us-form-mobile-check.png) remain unchanged. They are historical design context, not the current form requirements.
+[Design v0.1](talk-to-us-form-design-v0.1.md), [preview v0.1](talk-to-us-form-preview-v0.1.html) and the [original mobile screenshot](talk-to-us-form-mobile-check.png) remain unchanged as historical design context.
 
 ## Integrity
 
-Historical rules v0.1–v0.5 and the v0.1 design artifacts were checked against their pre-task SHA-256 values. Current-rule equivalence is verified using SHA-256, not inferred from matching filenames or version headers.
+Historical snapshots and all existing designs, HTML, screenshots and reports were checked with SHA-256 against the pre-task primary copies and the Git baseline, preserving each byte representation. The [v0.7 report](talk-to-us-form-verification-v0.7.md) records the two pre-existing parent reference-file line-ending variants and the complete ledger. Current equivalence is checked by both byte comparison and SHA-256.
 
-| Current file | SHA-256 |
+| File | SHA-256 |
 | --- | --- |
-| talk-to-us-form-rules-v0.6.md | CAFEDAD7802665DEC1B3EAB759D21439AFCFE512B1C6BEDE1DB03F72A0783039 |
-| talk-to-us-form-rules.md | CAFEDAD7802665DEC1B3EAB759D21439AFCFE512B1C6BEDE1DB03F72A0783039 |
+| talk-to-us-form-rules-v0.7.md | 52FC76D68FA6EE75B169FC5D539A0EB20C95F7D69AD959D17F22F37353CED780 |
+| talk-to-us-form-rules.md | 52FC76D68FA6EE75B169FC5D539A0EB20C95F7D69AD959D17F22F37353CED780 |
+| Preserved talk-to-us-form-rules-v0.6.md | CAFEDAD7802665DEC1B3EAB759D21439AFCFE512B1C6BEDE1DB03F72A0783039 |
 
 ## Versioning rule
 
-1. Each rules revision must have its own `talk-to-us-form-rules-vX.Y.md` file, with a matching internal version number.
-2. Preserve previous versioned files unchanged. Never reuse a version number or overwrite a historical version.
-3. For the next approved rules change, increment the version, create the new versioned file, update the unversioned current-rules entry point to match it, and update this register to identify the current revision.
-4. Rules versioning does not by itself approve new form fields, validation, recorder behaviour, UI workflows or implementation. Record only owner-confirmed changes; keep unresolved decisions explicit.
-5. Preserve historical design documents, previews and screenshots as separate design artifacts. Their version numbers are independent of the rules version numbers.
+1. Each rules revision has its own `talk-to-us-form-rules-vX.Y.md` file with a matching internal version.
+2. Preserve historical files unchanged; never reuse a version or overwrite a historical snapshot.
+3. Create the new version, copy its exact bytes to the unversioned current entry point, and update this register with its first source revision.
+4. Rules versioning is not approval of unconfirmed fields, constraints, recorder behaviour, UI workflows or implementation. Distinguish confirmed requirements, engineering proposals and unresolved decisions.
+5. Preserve design documents, previews, screenshots and old verification reports independently; do not rewrite historical evidence to change the current roadmap.
+6. Verify historical integrity and current equivalence with SHA-256 for every update. SHA-256 is content integrity, not an authenticated digital signature.
