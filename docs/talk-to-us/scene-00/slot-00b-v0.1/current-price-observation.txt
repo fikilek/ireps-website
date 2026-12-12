@@ -1,0 +1,43 @@
+Pricing
+
+Check out our docs for more information about how pricing works on Replicate. Looking for volume pricing? Get in touch.
+
+Criteria
+
+model variant is base
+target resolution is 480p
+$0.05
+
+per output video
+
+or 20 videos for $1
+
+Criteria
+
+model variant is interpolate
+target resolution is 480p
+$0.065
+
+per output video
+
+or around 15 videos for $1
+
+Criteria
+
+model variant is base
+target resolution is 720p
+$0.11
+
+per output video
+
+or around 90 videos for $10
+
+Criteria
+
+model variant is interpolate
+target resolution is 720p
+$0.145
+
+per output video
+
+or around 68 videos for $10

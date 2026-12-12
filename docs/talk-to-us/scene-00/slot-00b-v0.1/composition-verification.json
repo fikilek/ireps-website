@@ -1,0 +1,43 @@
+{
+  "scope": "Static Slot 00-B composition references only",
+  "width": 1672,
+  "height": 941,
+  "background_pixels_tested": 1434331,
+  "background_pixels_changed_outside_branding": 0,
+  "placements": {
+    "start": {
+      "x": -180,
+      "y": 270,
+      "h": 660,
+      "foot": [
+        99,
+        897
+      ],
+      "description": "Visitor beginning to enter from the left edge; doors closed."
+    },
+    "end": {
+      "x": 700,
+      "y": 325,
+      "h": 550,
+      "foot": [
+        933,
+        847
+      ],
+      "description": "Visitor near entrance centre, still outside the closed doors."
+    }
+  },
+  "reference_composition_checks": {
+    "start": {
+      "pixels_checked_outside_actor_and_shadow": 1401752,
+      "changed_pixels": 0
+    },
+    "end": {
+      "pixels_checked_outside_actor_and_shadow": 1371502,
+      "changed_pixels": 0
+    }
+  },
+  "master_sha256": "ca83cf22fbae567aaf8951374c7084e641d98fdce6952f8b0072822698003b64",
+  "source_entrance_sha256": "3b38b707bac139702f6c5c03f00107b980baeaceca08ac2a730efe6f455e71c7",
+  "official_source_sha256": "6c57ae945d75cc8de3cf9e4dc8a1e40739f9b27cf3fd73f4541231e726afc572",
+  "note": "Official artwork is directly composited from the source asset. Both reference compositions reuse this identical master. The generated logo-removal image is sampled only inside two masked branding footprints. The native visitor is retained unchanged separately; a derived alpha matte suppresses exterior haze. No video was generated."
+}

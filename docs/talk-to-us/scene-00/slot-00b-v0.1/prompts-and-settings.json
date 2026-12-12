@@ -1,0 +1,35 @@
+{
+  "native_stills": {
+    "tool": "image_gen.imagegen",
+    "replicate_used": false,
+    "character_initial": "Use case: identity-preserve. Asset type: proposed photorealistic visitor cutout for iREPS Scene 00-B production-reference stills, not a video. Input image 1 is the authoritative lounge image: use ONLY the male visitor seated on the RIGHT as the identity and wardrobe reference. Input image 2 is a LIGHTING reference only; do not reproduce its room. Produce ONE isolated full-body version of that same man, seen from a rear three-quarter angle walking gently away from the camera towards the upper-right. Preserve his short thick curly dark hair, visible glasses temple and profile, light beige textured business jacket, light shirt, dark navy trousers and natural adult proportions. Do not invent a new frontal portrait. His face is mostly turned away as in the source, with only a modest side profile. Arms hang naturally in a relaxed walking position, hands away from handles, no reaching or knocking. One ordinary mid-step, believable feet and anatomy, restrained professional appearance. Both shoes, head and complete body visible, generous transparent margins. Match the entrance lighting: subtle cyan rim light and soft warm architectural illumination; believable fabric texture, no shiny plastic skin. Background must be genuinely transparent alpha, no room, floor, background color, checkerboard baked into pixels, text, logo, watermark, props, bag or extra person. Single figure only. Leave ground shadows out so they can be composited separately. Keep the reference files unchanged.",
+    "character_pose_correction": "Use case: identity-preserve, precise pose correction. Edit this proposed visitor cutout only. Keep the SAME man, hairstyle, glasses, beige jacket, navy trousers, torso, rear three-quarter camera angle and cyan/warm lighting. Correct ONLY the walking feet and lower-leg pose: make his forward RIGHT foot visibly weight-bearing with the shoe sole level and planted flat on an implied ground plane, heel and forefoot both down; the LEFT rear heel may lift in a modest natural walking step. He must look like an ordinary man WALKING, with one foot firmly planted, not airborne, floating, running or dancing. Arms remain relaxed and hands away from any door. Preserve adult proportions. Keep head and both complete shoes inside the frame. Output a single full-body cutout at the same framing, on genuine transparent alpha. No floor, no visible ground, no cast shadow, no background color, no glow/haze outside the silhouette, no props, no text, no extra person. Do not alter identity or wardrobe.",
+    "logo_removal": "Use case: precise-object-edit / background-extraction preparation. Asset: clean entrance plate for iREPS, no animation. The input is the owner-approved closed double-glass-door entrance. Change ONLY the two pre-existing iREPS BUILDING-STYLE LOGO areas: (1) the large building icon and iREPS wordmark on the upper metallic header, (2) the small building logo/wordmark on the interior right feature wall. Remove BOTH existing logo designs, leaving realistic clean brushed-metal header surface and uninterrupted interior wall slats in those exact footprints. These will receive the actual official metallic cube logo by controlled compositing later. Do not add a replacement logo, sign, decoration or blank plaque. Reconstruct only the underlying existing material. Preserve the entire architectural frame, closed glass doors, handles, exact central illuminated wording 'Talk to Us' and its border, all reflections, blue-green edge lighting, plants, pots, flooring, city view, furniture, miniature-city table, room lighting and camera perspective. No people. Keep the original wide full composition and original 1672 by 941 canvas if possible, with no crop, zoom or relighting. Do not redesign any part of the entrance. Only remove those two old logo designs.",
+    "note": "Only two branding footprint patches are sampled from the edited entrance. Existing official artwork is composited directly. The selected visitor cutout is a proposal awaiting owner review."
+  },
+  "replicate_proposed": {
+    "model": "wan-video/wan-2.2-i2v-fast",
+    "image": "assets/slot-00b-start-720p.png",
+    "last_image": "assets/slot-00b-end-720p.png",
+    "prompt": "Fixed locked camera. Preserve the exact entrance composition in the starting image and the intended ending image: the same closed double sliding glass doors, metal frame, handles, illuminated Talk to Us sign, official iREPS logo, plants, reflections, evening lighting, furniture, city view and miniature-city table. The same male visitor with short curly dark hair, glasses, a light beige business jacket and navy trousers walks into the composition from the left foreground and approaches the centre of the entrance, moving away from the camera. Keep his identity, clothing and proportions consistent. Natural moderate walking with a planted foot on each step, relaxed arms and hands clear of the doors. He finishes a short distance OUTSIDE the closed doors, near the central join, facing into the lounge. Keep BOTH doors completely closed for this entire clip. No knocking, reaching for handles, manual opening, sliding or entering yet. No camera movement, pan, zoom, background motion, architectural transformation, extra people, text changes, added objects or lighting changes. End in a stable position suitable for the following automatic-opening shot. The ending reference is a composition target, not a request to jump or teleport.",
+    "resolution": "720p",
+    "num_frames": 81,
+    "frames_per_second": 16,
+    "go_fast": true,
+    "interpolate_output": false,
+    "sample_shift": 12,
+    "lora_scale_transformer": 1,
+    "lora_scale_transformer_2": 1,
+    "seed": null,
+    "lora_weights_transformer": null,
+    "lora_weights_transformer_2": null,
+    "quoted_cost_usd": 0.11,
+    "quote_date": "2026-12-12",
+    "quote_url": "https://replicate.com/wan-video/wan-2.2-i2v-fast#pricing",
+    "authorised_to_run": false,
+    "last_image_status": "Proposed additional conditioning field visible in current browser form. Not present in the seven recovered inputs and not yet proven for this shot. Owner review required before use.",
+    "edited_target_seconds": 3,
+    "expected_source_duration_seconds": 5.0625,
+    "expected_source_duration_basis": "81 frames / 16 fps, observed on seven prior outputs. Confirm actual output via ffprobe; no new video exists."
+  }
+}
