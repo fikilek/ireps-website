@@ -34,13 +34,13 @@ See the [v0.7 verification and completion report](talk-to-us-form-verification-v
 
 ## Current documentation roadmap
 
-The owner explicitly authorised moving to UI design on 12 December 2026 after discussing the remaining decisions. Those decisions remain open; this instruction authorises the mockup, without being recorded as production acceptance.
+The owner approved the [private TalkToUs UI v0.2](../talk-to-us-management-ui/talk-to-us-management-ui-mockup-v0.2.html) on 12 December 2026: **“im happy with the UI”**. See the [approval record](../talk-to-us-management-ui/talk-to-us-management-ui-approval-v0.2.md) and [UI design register](../talk-to-us-management-ui/README.md).
 
-1. Review the [interactive private TalkToUs UI v0.2](../talk-to-us-management-ui/talk-to-us-management-ui-mockup-v0.2.html): Overview, Enquiry Register, Activity, Website Analytics and Notification Delivery, using existing Web standards and fictional data.
-2. Refine and approve the rules and mockup before production work. See the [UI design/version register](../talk-to-us-management-ui/README.md) and its verification evidence.
-3. Address the separate recorder exercise and outstanding engineering decisions under their later instructions and required canonical rules/schema sequence.
+1. **Completed UI review:** Overview, Enquiry Register, Activity, Website Analytics and Notification Delivery, including the demonstrated details, filters, table controls and mobile presentation.
+2. **Remaining design work:** resolve the relevant backend/data, permissions, notification, validation/audio, reporting/privacy and staff-handling decisions under their separate instructions. The UI approval does not settle those open choices or change the rules' previous approval status.
+3. **Future implementation:** follow the owner design agreement and canonical rules/schema sequence once the relevant prerequisites are settled. The separate recorder exercise retains its own scope.
 
-The [website roadmap v1.3](../../IREPS_3D_WEBSITE_DEVELOPMENT_ROADMAP.md) records this current position. Historical public design/report statements placing the recorder next remain unchanged and were superseded by the later UI-first instruction. The v0.7 rules documentation exercise and its historical report remain intact; the current UI proposal is a separate design artifact. No live application/backend, schema/security, provider, analytics, movie or deployment work is part of this mockup.
+The [website roadmap v1.4](../../IREPS_3D_WEBSITE_DEVELOPMENT_ROADMAP.md) records this position. Historical rules, public designs and reports remain unchanged; the new UI approval is recorded separately. This status update performs no application/backend, schema/security, provider, analytics, movie or deployment work.
 
 ## Preserved public design and review artifacts
 

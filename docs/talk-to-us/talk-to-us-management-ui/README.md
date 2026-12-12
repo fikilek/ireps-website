@@ -1,12 +1,12 @@
 # TalkToUs private management UI design
 
-**Current design: [interactive mockup v0.2](talk-to-us-management-ui-mockup-v0.2.html), ready for owner review.**
+**Current design: [interactive mockup v0.2](talk-to-us-management-ui-mockup-v0.2.html), owner-approved on 12 December 2026.**
 
 Open the HTML in Chrome or Edge. It is self-contained, including the supplied synthetic sample audio, and needs no account, server or network connection. All records and measurements are fictional.
 
-The owner authorised moving to UI design on 12 December 2026 and provided the ChatGPT v0.1 ZIP as a suggestion. This records authorisation for the design exercise, not production acceptance or approval of the remaining workflow/engineering choices.
+The owner authorised moving to UI design on 12 December 2026 and provided the ChatGPT v0.1 ZIP as a suggestion. After reviewing v0.2, the owner confirmed **“im happy with the UI”**. The [approval record](talk-to-us-management-ui-approval-v0.2.md) binds that acceptance to the exact unchanged HTML and its source revision. Remaining workflow/engineering choices retain their previous status.
 
-## What to review
+## Approved UI coverage
 
 - **Overview:** website performance, accepted enquiries, reasons, voice and notification summaries.
 - **Enquiry Register:** search, filters, sorting, complete-query totals, shared pagination and enquiry details.
@@ -22,7 +22,7 @@ Open **Preview scenarios** to explore loading, empty enquiry data, unavailable G
 
 | Version | Source | Position |
 | --- | --- | --- |
-| [v0.2](talk-to-us-management-ui-mockup-v0.2.html) | `427acae` | Current review proposal aligned with Form Rules v0.7 and existing Web standards. |
+| [v0.2](talk-to-us-management-ui-mockup-v0.2.html) | `427acae` | Current owner-approved UI design, 12 December 2026; aligned with Form Rules v0.7 and existing Web standards. |
 | [Supplied v0.1](reference-v0.1/talk-to-us-management-ui-mockup-v0.1.html) | Owner-supplied ZIP | Preserved unchanged as reference, together with its original README and nine screenshots. Its stated basis was v0.6. |
 
 The first v0.2 content revision is **427acae030316a3a7de55d2be76b5b7d69eeb542**. This register is committed afterward to avoid a self-referential commit hash. The original ZIP remains unchanged in Downloads; its full SHA-256 and all eleven entry hashes are in the verification report.
@@ -51,4 +51,4 @@ No production Firebase, authentication, private storage, streaming, GA4, messagi
 
 The v0.7 open decisions remain open. In particular, this design introduces no enquiry assignment/lifecycle, response-time calculation or production retry action. Unread/handling behaviour, final metrics, reporting conventions and live integration choices require their separate review.
 
-Preserve supplied v0.1 and published v0.2 artifacts when creating the next design revision. After owner review, record agreed refinements in a new version. Production work remains subject to rules and mockup approval and the canonical rules/schema/release sequence.
+Preserve supplied v0.1 and approved v0.2 artifacts when creating the next design revision. Record future agreed refinements in a new version. UI approval is complete; the remaining rules/design prerequisites and canonical rules/schema/release sequence still apply before production work.

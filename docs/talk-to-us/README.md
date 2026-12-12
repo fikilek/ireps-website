@@ -23,6 +23,6 @@ The [form documentation register](talk-to-us-form/README.md) identifies the curr
 
 ## Private management UI
 
-The owner authorised moving to private UI design on 12 December 2026 and supplied a ChatGPT mockup as a suggestion. The [interactive management UI v0.2](talk-to-us-management-ui/talk-to-us-management-ui-mockup-v0.2.html) now covers the five agreed views with fictional data, following Form Rules v0.7 and existing Web standards.
+The owner approved the [interactive management UI v0.2](talk-to-us-management-ui/talk-to-us-management-ui-mockup-v0.2.html) on 12 December 2026, confirming **“im happy with the UI”**. It covers the five agreed views with fictional data, following Form Rules v0.7 and existing Web standards. The [approval record](talk-to-us-management-ui/talk-to-us-management-ui-approval-v0.2.md) preserves the decision and exact artifact hash.
 
-See the [UI version/review register](talk-to-us-management-ui/README.md), [design note](talk-to-us-management-ui/talk-to-us-management-ui-design-v0.2.md) and [verification report](talk-to-us-management-ui/talk-to-us-management-ui-verification-v0.2.md). The supplied v0.1 remains preserved. This is a separate design proposal; no production integration, recorder development or deployment is approved by the mockup.
+See the [UI version/review register](talk-to-us-management-ui/README.md), [design note](talk-to-us-management-ui/talk-to-us-management-ui-design-v0.2.md) and [verification report](talk-to-us-management-ui/talk-to-us-management-ui-verification-v0.2.md). The supplied v0.1 remains preserved. This is the approved UI design baseline. The remaining integration/recorder decisions and production prerequisites retain their previous status.
