@@ -2,7 +2,7 @@
 
 | Document record | Value |
 | --- | --- |
-| Version and status | 1.4 · Approved programme retained; TalkToUs UI v0.2 owner-approved, remaining engineering design open |
+| Version and status | 1.5 · Approved programme/UI v0.2 retained; TalkToUs movie plan v0.1 under review, engineering decisions open |
 | Approval | 9 December 2026, by the iREPS owner, in “OWNER-APPROVED iREPS 3D WEBSITE DEVELOPMENT ROADMAP”, version 1.0, and “OWNER DECISION: iREPS DOMAIN ARCHITECTURE” |
 | Official first release | **iREPS 3D Website — Phase 1: Cinematic Launch Experience v1.0** |
 | Product | Intelligent Revenue Enhancement and Protection Solution |
@@ -153,6 +153,7 @@ This section records the owner's later TalkToUs work sequence and explicit go-ah
 | Completed baseline | TalkToUs business rules v0.6 and public form design/prototype v0.2. Their historical rules, designs, HTML, screenshots and verification reports remain unchanged. |
 | Rules baseline | [Formal rules architecture v0.7](talk-to-us/talk-to-us-form/talk-to-us-form-rules-v0.7.md): FORM RULES, CLOUD FUNCTION RULES and UI RULES with shared requirements, identifiers, traceability and acceptance criteria. Preserved unchanged; no production acceptance inferred. |
 | Approved private UI design | The owner accepted [management UI v0.2](talk-to-us/talk-to-us-management-ui/talk-to-us-management-ui-mockup-v0.2.html) on 12 December 2026: “im happy with the UI”. The [approval record](talk-to-us/talk-to-us-management-ui/talk-to-us-management-ui-approval-v0.2.md) binds the exact unchanged artifact. All five views and their demonstrated presentation are the UI baseline; supplied v0.1 and original review evidence remain preserved. |
+| Current movie planning | At the owner's request, [Movie Implementation Plan v0.1](talk-to-us/talk-to-us-movie-implementation-plan-v0.1.md) uses [script v0.3](talk-to-us/talk-to-us-movie-script-v0.3.md) as its creative guide. It proposes a controlled room, one-time opening and separate orbit, followed by website/shared-service integration. The next proposed output after plan review is a storyboard and room/camera blockout, then low-resolution continuity/loop/delivery proofs. No movie production or application implementation is authorised by the planning document. |
 | Remaining design | Resolve the relevant backend/data, permission, notification, validation/audio, reporting/privacy and staff-handling decisions under their separate instructions. Preserve the approved UI and do not infer an enquiry lifecycle, assignment, response metric or retry policy from fictional examples. |
 | Separate later work | Shared recorder and unresolved architecture/provider/validation/privacy decisions await their separate design work. Production starts only after rules/mockup approval and relevant prerequisites, followed by canonical rules, schemas and the workspace implementation/release sequence. |
 
@@ -185,3 +186,4 @@ See the [UI review/version register](talk-to-us/talk-to-us-management-ui/README.
 | 1.2 | 12 December 2026 | Records the owner-directed TalkToUs sequence: formal rules v0.7 review, then the five-view interactive private UI mockup immediately after acceptance. Historical reports remain unchanged; production work waits for rules and mockup approval. |
 | 1.3 | 12 December 2026 | Records the owner's explicit go-ahead for private TalkToUs UI design and the five-view interactive v0.2 review proposal, with the supplied v0.1 preserved. Rules/open decisions remain intact; no production approval or deployment. |
 | 1.4 | 12 December 2026 | Records owner approval of TalkToUs management UI v0.2 (“im happy with the UI”), binding its existing artifact hash and preserving all original design evidence. Remaining engineering decisions and production prerequisites retain their previous status. |
+| 1.5 | 12 December 2026 | Records the owner-requested TalkToUs movie implementation plan v0.1, guided by unchanged script v0.3. Adds the proposed storyboard/proof/production/integration sequence while retaining the approved programme, private UI and separate production/publication decisions. |
