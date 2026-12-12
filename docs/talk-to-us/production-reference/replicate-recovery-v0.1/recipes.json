@@ -1,0 +1,167 @@
+{
+  "recovered_on": "2026-12-12",
+  "method": "Signed-in Replicate prediction pages; visible Output JSON tabs. Recorded subset excludes credential examples and operational control URLs.",
+  "records": [
+    {
+      "id": "an9yf0qhbnrmt0d2adq8ncemzc",
+      "model": "wan-video/wan-2.2-i2v-fast",
+      "version": "hidden",
+      "status": "succeeded",
+      "source": "web",
+      "data_removed": false,
+      "created_at": "2026-12-08T02:15:09.405Z",
+      "input": {
+        "frames_per_second": 16,
+        "go_fast": true,
+        "interpolate_output": false,
+        "lora_scale_transformer": 1,
+        "lora_scale_transformer_2": 1,
+        "num_frames": 81,
+        "resolution": "720p",
+        "sample_shift": 12,
+        "image": "https://replicate.delivery/pbxt/QHk3suMt3u3tlhfCrT6ujQRAsxueF25LetS3kRfBIaHrKPn0/restoration-closing-start.png",
+        "prompt": "Locked-off continuous documentary wide shot, same framing, house and uniform. The repair is finished. The crouching worker rises naturally all the way to standing, takes a small step to his right so the open panel is briefly visible. He reaches across to grasp the existing grey metal door projecting out on the LEFT of the cabinet. He swings that one door smoothly rightward on its fixed left hinge across the cabinet until it seats flush, covering the entire panel, releases it and remains standing beside the fully shut kiosk. Show the whole closing movement. House windows and porch lamps remain steadily lit at the same brightness from beginning to end. The toolbox stays on the ground. Fixed camera, real-time action, restrained natural movement."
+      },
+      "output": "https://replicate.delivery/xezq/SmhMDTlVxMJ4C5rlak6wrR1FEPl43IV6dtmD6vVZUIodaU6F/output.mp4",
+      "observed_prompt_character_count": 752
+    },
+    {
+      "id": "c57v5qn8hnrmw0d2acnvdc0pp0",
+      "model": "wan-video/wan-2.2-i2v-fast",
+      "version": "hidden",
+      "status": "succeeded",
+      "source": "web",
+      "data_removed": false,
+      "created_at": "2026-12-08T01:01:39.853Z",
+      "input": {
+        "frames_per_second": 16,
+        "go_fast": true,
+        "interpolate_output": false,
+        "lora_scale_transformer": 1,
+        "lora_scale_transformer_2": 1,
+        "num_frames": 81,
+        "resolution": "720p",
+        "sample_shift": 12,
+        "image": "https://replicate.delivery/pbxt/QHiwDFmrng98R2z0UWSHePbb1xlBs295kbKZkQ0Sz7RnxdiS/RCN-tool-ready.png",
+        "prompt": "Locked live-action wide take, seen directly from behind this technician. He grips the small insulated screwdriver beside his thigh. He lowers into a deep squat on that exact spot, facing straight into the open kiosk, back squarely to camera. He lifts the screwdriver forward and out of sight behind his torso. His back physically covers his hands and the point of work at all times. Over the next three seconds, staying low, he makes two or three purposeful elbow and shoulder movements with a pause and repositioning as he works out of sight. Only after those movements, while he continues working in the squat, the front windows of the house glow warmly from within and the porch lights illuminate. End with him still working low and the lights steady. Keep feet planted in front of cabinet. Same door, bag, uniform, camera and daylight."
+      },
+      "output": "https://replicate.delivery/xezq/VZQOiLizppZiNpi4bGzlnf9AU7e0eRo328EqdCXzbGDbKhSvA/output.mp4",
+      "observed_prompt_character_count": 839
+    },
+    {
+      "id": "fpfrtv1x49rmw0d2abx8wkw1h0",
+      "model": "wan-video/wan-2.2-i2v-fast",
+      "version": "hidden",
+      "status": "succeeded",
+      "source": "web",
+      "data_removed": false,
+      "created_at": "2026-12-08T00:07:41.09Z",
+      "input": {
+        "frames_per_second": 16,
+        "go_fast": true,
+        "interpolate_output": false,
+        "lora_scale_transformer": 1,
+        "lora_scale_transformer_2": 1,
+        "num_frames": 81,
+        "resolution": "720p",
+        "sample_shift": 12,
+        "image": "https://replicate.delivery/pbxt/QHi72PIxpB7zYLYzL8sjYNf0dhlUns559ogRlDwY2kiT1BjZ/RCN-house-off.png",
+        "prompt": "One continuous fixed tripod wide shot, real time. The house windows are dark at first. The uniformed field worker looks into the open low cabinet, bends both knees and lowers into a balanced squat directly in front of it. Staying low, he pauses, then reaches both hands briefly inside, his body shielding the wiring. While he is STILL squatting there, the two front house windows light up warmly from inside and the porch lamps switch on. The final moment holds him crouched beside the open cabinet with the house visibly lit behind him. Keep identical house, uniform, toolbox on the ground, cabinet and open door, soft daylight, camera position and framing throughout. Natural, purposeful movement."
+      },
+      "output": "https://replicate.delivery/xezq/asOIpwOziP6iCRXWZRF8RCecQxYjKbZI0kDGHiwTgxPL5n0LA/output.mp4",
+      "observed_prompt_character_count": 699
+    },
+    {
+      "id": "26bqp5v9vxrmy0d2aa18vkq5bc",
+      "model": "wan-video/wan-2.2-i2v-fast",
+      "version": "hidden",
+      "status": "succeeded",
+      "source": "web",
+      "data_removed": false,
+      "created_at": "2026-12-07T21:56:48.223Z",
+      "input": {
+        "frames_per_second": 16,
+        "go_fast": true,
+        "interpolate_output": false,
+        "lora_scale_transformer": 1,
+        "lora_scale_transformer_2": 1,
+        "num_frames": 81,
+        "resolution": "720p",
+        "sample_shift": 12,
+        "image": "https://replicate.delivery/pbxt/QHg75DutsMiV2AUCcLeTldKCTGZdLVFvQvhDF6njuREfUIR7/receipt-handback-start.png",
+        "prompt": "Single continuous locked medium shot, real time. Same cashier reaches to the black receipt printer beside her, takes one small narrow printed white till receipt and extends it across the counter to the customer. He pinches the free end; she releases it, retracting her empty hand. End with him looking down at the single receipt in his own hand. Natural unhurried motion, anatomically coherent hands, steady framing, same people, clothes, lighting and Municipal Payments sign."
+      },
+      "output": "https://replicate.delivery/xezq/Z34WNQeBgiyMJylod3r1w2mthvgCnkAr2VuFN1ef2fhleuJ9C/output.mp4",
+      "observed_prompt_character_count": 476
+    },
+    {
+      "id": "vn92gpxze1rmw0d2a93azmd3m0",
+      "model": "wan-video/wan-2.2-i2v-fast",
+      "version": "hidden",
+      "status": "succeeded",
+      "source": "web",
+      "data_removed": false,
+      "created_at": "2026-12-07T20:51:37.968Z",
+      "input": {
+        "frames_per_second": 16,
+        "go_fast": true,
+        "interpolate_output": false,
+        "lora_scale_transformer": 1,
+        "lora_scale_transformer_2": 1,
+        "num_frames": 81,
+        "resolution": "720p",
+        "sample_shift": 12,
+        "image": "https://replicate.delivery/pbxt/QHf7IdG1XgPzRoWjne7fZHSgdXGzlZ4jDUZcLDNJJPVuJsGT/exec-d371dffc-577d-428d-8640-ee22c8c044df.png",
+        "prompt": "One continuous live-action shot at the municipal payments counter, matching the reference. The customer slides the Disconnection Notice and cash together across the counter. The cashier takes both and draws them to her side; the customer releases them and withdraws an empty hand. Natural coordinated fingers, realistic weight and friction. Hold long enough to see the transfer. Preserve faces, clothing, signage, document heading, lighting and framing. Steady camera."
+      },
+      "output": "https://replicate.delivery/xezq/g3EUu5uiZ4rkBpsZig4tXBjD5XbNxfxcbcFLiK5ra80Rdm0LA/output.mp4",
+      "observed_prompt_character_count": 468
+    },
+    {
+      "id": "28sxqdp37hrmw0d2973b6mr67g",
+      "model": "wan-video/wan-2.2-i2v-fast",
+      "version": "hidden",
+      "status": "succeeded",
+      "source": "web",
+      "data_removed": false,
+      "created_at": "2026-12-06T05:14:52.604Z",
+      "input": {
+        "frames_per_second": 16,
+        "go_fast": true,
+        "interpolate_output": false,
+        "lora_scale_transformer": 1,
+        "lora_scale_transformer_2": 1,
+        "num_frames": 81,
+        "resolution": "720p",
+        "sample_shift": 12,
+        "image": "https://replicate.delivery/pbxt/QH4nG5wjJYw7L0QFHjsiM3j1qd70KBsOtfy6ITPKnRMup3DE/exec-276f048c-5a7b-41f6-a6d9-850761ba90e3.png",
+        "prompt": "Locked over-the-shoulder shot matching the reference. For the first two seconds the technician holds the exposed DISCONNECTION NOTICE still in the POST slot and keeps his rear phone camera aimed at it. The phone screen visibly frames the same notice. His phone-holding thumb taps the shutter once. Only after the photo, his other hand pushes the paper fully inside and withdraws empty. Preserve the exact house, continuous fence, pillar, uniform, and lighting. The parked van stays behind the camera, entirely out of frame."
+      },
+      "output": "https://replicate.delivery/xezq/JaTIYbSteJ0oaC9fXdKP1fbBydurczSU91439UfiVUDPZoieC/output.mp4",
+      "observed_prompt_character_count": 523
+    },
+    {
+      "id": "bnrh52fetnrmr0d296wte7nmhw",
+      "model": "wan-video/wan-2.2-i2v-fast",
+      "version": "hidden",
+      "status": "succeeded",
+      "source": "web",
+      "data_removed": false,
+      "created_at": "2026-12-06T05:00:51.797Z",
+      "input": {
+        "frames_per_second": 16,
+        "go_fast": true,
+        "interpolate_output": false,
+        "lora_scale_transformer": 1,
+        "lora_scale_transformer_2": 1,
+        "num_frames": 81,
+        "resolution": "720p",
+        "sample_shift": 12,
+        "image": "https://d2ol7oe51mr4n9.cloudfront.net/user_3Mw6gIQozdGFGthg5yP9ZgFNqcN/4197716b-7654-4181-93de-3753c34ab3d7.png",
+        "prompt": "Static camera. The technician gently pushes the DISCONNECTION NOTICE completely through the POST letterbox slot with the hand holding the paper. His other hand keeps the smartphone pointed at the slot to photograph delivery. The paper disappears inside; his empty hand withdraws. Preserve the same man, navy reflective uniform, house, letterbox, van and afternoon lighting. Natural hands and continuous physical motion. No extra people, camera movement, electrical work or invented phone interface."
+      },
+      "output": "https://replicate.delivery/xezq/ZsMHXHzquZbbCtU5CpWewowSG5TMRffbWrD3AqzSYonfknieC/output.mp4",
+      "observed_prompt_character_count": 498
+    }
+  ]
+}

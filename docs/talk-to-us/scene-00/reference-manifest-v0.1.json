@@ -1,0 +1,44 @@
+[
+  {
+    "path": "assets/glass-entrance-reference.png",
+    "original_source": "C:\\Users\\User\\AppData\\Local\\Temp\\codex-clipboard-6748bba6-45a2-4234-8702-f71695c9c5dc.png",
+    "sha256": "3b38b707bac139702f6c5c03f00107b980baeaceca08ac2a730efe6f455e71c7",
+    "bytes": 2769869,
+    "copied_unchanged": true
+  },
+  {
+    "path": "assets/open-entrance-reference.png",
+    "original_source": "C:\\Users\\User\\AppData\\Local\\Temp\\codex-clipboard-780f55ff-c562-441d-af0c-51de2a97a432.png",
+    "sha256": "1c1ed2361960bbc5a8aa9efa887c90260da9a7de768c7a4f6ef3e2a1180432ed",
+    "bytes": 2856725,
+    "copied_unchanged": true
+  },
+  {
+    "path": "assets/hero-reference.png",
+    "original_source": "C:\\Users\\User\\AppData\\Local\\Temp\\codex-clipboard-cacd4024-ccf2-42a4-824b-7639a8fd5e19.png",
+    "sha256": "b3117313c4cef0dc0b2bb1bb5ffc998fec8f4c12b318e7348b31673d092df483",
+    "bytes": 646330,
+    "copied_unchanged": true
+  },
+  {
+    "path": "assets/lounge-reference.png",
+    "original_source": "C:\\dev\\ireps-website\\docs\\talk-to-us\\iREPS TalkToUs_ Futuristic Lounge Connection.png",
+    "sha256": "1f6280b5a8468a249fe2da4fda47b72138028cd9debd2fca407e84d9b41e28d8",
+    "bytes": 2005731,
+    "copied_unchanged": true
+  },
+  {
+    "path": "assets/official-logo.png",
+    "original_source": "C:\\Users\\User\\.codex\\worktrees\\talk-to-us-movie-plan-v02\\ireps-website\\public\\images\\04_triangle_with_ireps.png",
+    "sha256": "6c57ae945d75cc8de3cf9e4dc8a1e40739f9b27cf3fd73f4541231e726afc572",
+    "bytes": 119343,
+    "copied_unchanged": true
+  },
+  {
+    "path": "assets/official-mark.png",
+    "original_source": "C:\\Users\\User\\.codex\\worktrees\\talk-to-us-movie-plan-v02\\ireps-website\\public\\images\\01_triangle_black.png",
+    "sha256": "215c1dbd0e7e2502c4d696fd2eb522c876a2187294ce56800bda052d859eea71",
+    "bytes": 206913,
+    "copied_unchanged": true
+  }
+]
