@@ -59,7 +59,14 @@ const chapters = [
         alt: "A premises is a municipal service location on an ERF. The diagram shows a ward, land parcel, premises and utility meter, with residential, business, institutional and industrial examples. iREPS links assets, meters, workorders and field evidence to the premises.",
       },
     }],
-    ["Understanding Geofences", "map"],
+    ["Understanding Geofences", "map", {
+      infographic: {
+        src: "/images/infographics/understanding-geofences.png",
+        width: 1055,
+        height: 1491,
+        alt: "A geofence is a virtual boundary within a ward that groups ERFs for fieldwork. An illustrative ward map shows areas for targeted audits, sweep audits, inspections and work allocation. The guide shows how teams create an area, group work, allocate it and monitor progress.",
+      },
+    }],
     ["Informal ERFs", "map"],
     ["Informal Settlements", "map"],
     ["Municipal Asset Mapping", "map"],
