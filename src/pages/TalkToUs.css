@@ -1,0 +1,114 @@
+.talk-contact {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  background: #07121a;
+  color: #f0f8f8;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.talk-contact__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, .9fr);
+  width: min(100%, 1120px);
+  margin-inline: auto;
+  background: radial-gradient(ellipse at 100% 3%, #193c47, #0d202b 43%, #07121a 78%);
+}
+
+.talk-contact__details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: clamp(22px, 4.6vw, 54px) clamp(24px, 5.7vw, 68px) clamp(32px, 6.1vw, 72px);
+}
+
+.talk-contact__brand {
+  width: 46px;
+  height: auto;
+  mix-blend-mode: screen;
+}
+
+.talk-contact__heading {
+  margin-top: clamp(32px, 4.7vw, 58px);
+}
+
+.talk-contact h1 {
+  color: #f4f7f7;
+  font: 400 clamp(52px, 8.4vw, 94px)/1.04 Georgia, "Times New Roman", serif;
+  letter-spacing: -.057em;
+}
+
+.talk-contact h1 em {
+  color: #a0f0de;
+}
+
+.talk-contact__email {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: .6em;
+  margin-top: 8px;
+  color: #a0f0de;
+  font-size: clamp(19px, 2.25vw, 25px);
+}
+
+.talk-contact__email > span:first-child {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .22em;
+}
+
+.talk-contact__email:hover { color: #e9fff9; }
+.talk-contact__email:focus-visible { outline: 2px solid #a0f0de; outline-offset: 3px; }
+.talk-contact__arrow { font: .8em "Segoe UI Symbol", sans-serif; }
+
+.talk-contact__office {
+  align-self: stretch;
+  border-top: 1px solid #335059;
+  margin-top: clamp(26px, 4.3vw, 51px);
+  padding-top: clamp(18px, 2.6vw, 32px);
+}
+
+.talk-contact__office h2 {
+  margin-bottom: 7px;
+  font: 600 16px/1.4 "Segoe UI", Arial, sans-serif;
+  color: #eff7f8;
+}
+
+.talk-contact__office address {
+  font: normal 400 16px/1.6 "Segoe UI", Arial, sans-serif;
+  color: #c0d2da;
+}
+
+.talk-contact__reception {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.talk-contact__reception img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 55% 18%;
+}
+
+.talk-contact__reception::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #0c252d4a, transparent 24%);
+  pointer-events: none;
+}
+
+@media (max-width: 580px) {
+  .talk-contact { align-items: start; }
+  .talk-contact__layout { grid-template-columns: minmax(0, 1fr); }
+  .talk-contact__brand { width: 35px; }
+  .talk-contact__reception { height: clamp(210px, 66vw, 308px); }
+  .talk-contact__reception img { object-position: 50% 7%; }
+}
