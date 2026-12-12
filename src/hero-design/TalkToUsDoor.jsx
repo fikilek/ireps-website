@@ -1,0 +1,34 @@
+import { useEffect, useRef, useState } from "react";
+
+export default function TalkToUsDoor({ reducedMotion }) {
+  const videoRef = useRef(null);
+  const [failed, setFailed] = useState(false);
+  const showMovie = !reducedMotion && !failed;
+
+  useEffect(() => {
+    if (!showMovie) return;
+    let active = true;
+    const video = videoRef.current;
+    video.play().catch(() => {
+      if (active) setFailed(true);
+    });
+    return () => {
+      active = false;
+      video.pause();
+    };
+  }, [showMovie]);
+
+  return (
+    <a className="temporary-hero__door" href="/talk-to-us" aria-label="Talk to Us">
+      {showMovie ? (
+        <video ref={videoRef} aria-hidden="true" tabIndex={-1} muted loop playsInline
+          preload="auto" disablePictureInPicture disableRemotePlayback onError={() => setFailed(true)}>
+          <source src="/videos/talk-to-us-door-v0.2.webm" type="video/webm" />
+          <source src="/videos/talk-to-us-door-v0.2.mp4" type="video/mp4" onError={() => setFailed(true)} />
+        </video>
+      ) : (
+        <img src="/images/talk-to-us-door-v0.2.jpg" alt="" />
+      )}
+    </a>
+  );
+}

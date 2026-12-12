@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import RevenueProtectionFilm from "../components/RevenueProtectionFilm";
+import TalkToUsDoor from "./TalkToUsDoor";
 import TopicRibbon from "./TopicRibbon";
 import "./TemporaryHeroDesign.css";
 
@@ -103,6 +104,7 @@ export default function TemporaryHeroDesign({ focusOnMount = false }) {
             <HeroMark key={reducedMotion ? "static" : "moving"} reducedMotion={reducedMotion} />
             <h1 id="temporary-hero-title">iREPS WEBSITE LOADING...</h1>
             <div className="temporary-hero__indicator" aria-hidden="true"><span /></div>
+            <TalkToUsDoor reducedMotion={reducedMotion} />
           </header>
           <TopicRibbon reducedMotion={reducedMotion} />
           <footer className="temporary-hero__footer">
