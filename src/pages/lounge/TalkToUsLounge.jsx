@@ -16,6 +16,16 @@ import "../../components/RevenueProtectionFilm.css";
 import "./TalkToUsLounge.css";
 
 const sceneSixStart = 36;
+const soundCueKey = "ireps.talkToUs.soundCueSeen";
+
+function firstLoungeVisitInTab() {
+  try {
+    return sessionStorage.getItem(soundCueKey) !== "1";
+  } catch {
+    return true;
+  }
+}
+
 const introduction = "Share your feedback, ask a question, request a demo, or simply start a conversation with the iREPS team.";
 const socialPlatforms = [
   ["Facebook", facebookArt], ["Instagram", instagramArt], ["LinkedIn", linkedInArt],
@@ -28,6 +38,7 @@ export default function TalkToUsLounge() {
   const activeForm = useRef(false);
   const resumeOnClose = useRef(false);
   const [start] = useState(() => window.location.hash === "#scene-06" ? sceneSixStart : 0);
+  const [showEntryCue] = useState(firstLoungeVisitInTab);
   const mutedBeforeForm = useRef(true);
   const [playing, setPlaying] = useState(false);
   const [showCaptions, setShowCaptions] = useState(false);
@@ -38,6 +49,13 @@ export default function TalkToUsLounge() {
   const [formMounted, setFormMounted] = useState(false);
 
   useEffect(() => {
+    if (showEntryCue) {
+      try {
+        sessionStorage.setItem(soundCueKey, "1");
+      } catch {
+        // The cue still works for this visit when browser storage is unavailable.
+      }
+    }
     const previousTitle = document.title;
     document.title = "Talk to Us | iREPS";
     const player = film.current;
@@ -58,7 +76,7 @@ export default function TalkToUsLounge() {
       document.removeEventListener("visibilitychange", pauseWhenHidden);
       preference.removeEventListener("change", applyMotionSetting);
     };
-  }, []);
+  }, [showEntryCue]);
 
   useEffect(() => {
     const player = film.current;
@@ -135,24 +153,26 @@ export default function TalkToUsLounge() {
         <track kind="captions" src={captions} srcLang="en" label="English" />
       </video>
 
-      <section className="lounge-copy" aria-labelledby="lounge-heading">
-        <div className="lounge-glass-frame">
-          <div className="lounge-lettering">
-            <h1 id="lounge-heading">Talk <span>to us</span></h1>
-            <p className="lounge-intro">
-              <img src={introArt} alt="" />
-              <span className="lounge-intro-text">{introduction}</span>
-            </p>
-            <span className="lounge-mint-stroke" aria-hidden="true" />
+      <div className="lounge-content-area">
+        <section className="lounge-copy" aria-labelledby="lounge-heading">
+          <div className="lounge-glass-frame">
+            <div className="lounge-lettering">
+              <h1 id="lounge-heading">Talk <span>to us</span></h1>
+              <p className="lounge-intro">
+                <img src={introArt} alt="" />
+                <span className="lounge-intro-text">{introduction}</span>
+              </p>
+              <span className="lounge-mint-stroke" aria-hidden="true" />
+            </div>
+            <button type="button" className="lounge-feedback" aria-haspopup="dialog"
+              aria-label="Leave Feedback or Request a Discussion" onClick={openForm}>
+              <span className="lounge-glass" aria-hidden="true">
+                <span className="lounge-glass-back" /><img src={glassArt} alt="" />
+              </span>
+            </button>
           </div>
-          <button type="button" className="lounge-feedback" aria-haspopup="dialog"
-            aria-label="Leave Feedback or Request a Discussion" onClick={openForm}>
-            <span className="lounge-glass" aria-hidden="true">
-              <span className="lounge-glass-back" /><img src={glassArt} alt="" />
-            </span>
-          </button>
-        </div>
-      </section>
+        </section>
+      </div>
 
       {showCaptions && caption && <p className="lounge-subtitles">{caption}</p>}
       {failed && <p className="lounge-media-error" role="status">The lounge movie could not load.</p>}
@@ -162,14 +182,14 @@ export default function TalkToUsLounge() {
           <p>Connect with <em>iREPS</em></p>
           <div className="lounge-social-buttons">{socialPlatforms.map(([name, art]) => (
             <button key={name} type="button" disabled aria-label={name} title={name}>
-              <img src={art} alt="" />
+              <span className="lounge-social-face" aria-hidden="true"><img src={art} alt="" /></span>
             </button>
           ))}</div>
         </div>
         <button type="button" className="lounge-captions" aria-label="Captions" title="Captions"
           aria-pressed={showCaptions} onClick={() => setShowCaptions(value => !value)}>CC</button>
         <FilmControls videoRef={film} paused={!playing} onTogglePlayback={togglePlayback}
-          sound={sound} audioLevels={soundLevels} disabled={failed} />
+          sound={sound} audioLevels={soundLevels} disabled={failed} promptWhenMuted={showEntryCue} />
       </div>
       {formMounted && <LoungeFormPreview open={formOpen} onClose={closeForm} />}
     </main>

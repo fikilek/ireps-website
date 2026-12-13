@@ -13,6 +13,8 @@ Version 0.3 incorporates the owner's visual-reference and interaction correction
 
 ## Hosted Scene 06 review
 
+The heading, invitation and social group share the left margin. The three social button faces recede from Facebook to LinkedIn. The footer has space for its label and buttons even in a short window. The first lounge visit in a tab displays **Turn sound on** on the existing player. [Current overlay rules v0.12](https://github.com/fikilek/ireps-rules/blob/28f44f5063f50487ad3607f9ed45a25e90115322/ui-rules/talk-to-us-lounge-overlay-v0.12.md)
+
 Build the marketing preview with `npm run build -- --mode lounge-review`. In this build the hero door opens the 40-second film at `/talk-to-us`. Use `/talk-to-us#scene-06` to review the seated exchange from 00:36. The opening plays once. The later continuous orbit has its own production scene.
 
 The single glass button opens the approved v0.2 form design and its current-visit draft. The optional voice attachment is inside that form. The form identifies simulated outcomes explicitly. The regular website build retains the interim contact page.
