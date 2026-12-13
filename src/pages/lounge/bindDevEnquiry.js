@@ -1,4 +1,5 @@
 import { createVoiceRecorder } from "./createVoiceRecorder";
+import { getDevAppCheckHeader } from "./devAppCheck";
 
 const FIELD_MAP = {
   reason: "reasonCode", otherDescription: "otherReason", givenName: "name",
@@ -93,6 +94,7 @@ export function bindDevEnquiry(doc, endpoint) {
     try {
       const response = await realm.parent.fetch(submitUrl.href, {
         method: "POST", body: payload, signal: listeners.signal,
+        headers: await getDevAppCheckHeader(submitUrl),
       });
       const receipt = await response.json();
       if (!response.ok || typeof receipt.enquiryId !== "string" || !receipt.enquiryId) {
