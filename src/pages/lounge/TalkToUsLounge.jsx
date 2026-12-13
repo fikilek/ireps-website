@@ -6,8 +6,7 @@ import movie from "../../assets/talk-to-us/opening.mp4";
 import captions from "../../assets/talk-to-us/opening.en.vtt?url";
 import entryPoster from "../../assets/talk-to-us/entry.webp";
 import seatedPoster from "../../assets/talk-to-us/seated.webp";
-import titleArt from "../../assets/talk-to-us/title.png";
-import introArt from "../../assets/talk-to-us/intro.png";
+import introArt from "../../assets/talk-to-us/intro-upright.png";
 import glassArt from "../../../docs/talk-to-us/references/talk-to-us-floating-invitation-v0.2.png";
 import facebookArt from "../../assets/talk-to-us/facebook.png";
 import instagramArt from "../../assets/talk-to-us/instagram.png";
@@ -137,14 +136,22 @@ export default function TalkToUsLounge() {
       </video>
 
       <section className="lounge-copy" aria-labelledby="lounge-heading">
-        <h1 id="lounge-heading"><img src={titleArt} alt="Talk to us" /></h1>
-        <p className="lounge-intro"><img src={introArt} alt={introduction} /></p>
-        <button type="button" className="lounge-feedback" aria-haspopup="dialog"
-          aria-label="Leave Feedback or Request a Discussion" onClick={openForm}>
-          <span className="lounge-glass" aria-hidden="true">
-            <span className="lounge-glass-back" /><img src={glassArt} alt="" />
-          </span>
-        </button>
+        <div className="lounge-glass-frame">
+          <div className="lounge-lettering">
+            <h1 id="lounge-heading">Talk <span>to us</span></h1>
+            <p className="lounge-intro">
+              <img src={introArt} alt="" />
+              <span className="lounge-intro-text">{introduction}</span>
+            </p>
+            <span className="lounge-mint-stroke" aria-hidden="true" />
+          </div>
+          <button type="button" className="lounge-feedback" aria-haspopup="dialog"
+            aria-label="Leave Feedback or Request a Discussion" onClick={openForm}>
+            <span className="lounge-glass" aria-hidden="true">
+              <span className="lounge-glass-back" /><img src={glassArt} alt="" />
+            </span>
+          </button>
+        </div>
       </section>
 
       {showCaptions && caption && <p className="lounge-subtitles">{caption}</p>}

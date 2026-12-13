@@ -2,8 +2,10 @@
 
 ## Movie script
 
-- **Current script:** [Movie Script v0.7, single left-hand glass form entry and Revenue Protection playback controls](talk-to-us-movie-script-v0.7.md).
-- **Preserved previous versions:** [Movie Script v0.6](talk-to-us-movie-script-v0.6.md), [Movie Script v0.5](talk-to-us-movie-script-v0.5.md), [Movie Script v0.4](talk-to-us-movie-script-v0.4.md), [Movie Script v0.3](talk-to-us-movie-script-v0.3.md), [Movie Script v0.2](talk-to-us-movie-script-v0.2.md) and [Movie Script v0.1](talk-to-us-movie-script-v0.1.md), unchanged.
+- **Current script:** [Movie Script v0.8, upright lettering on the glass plane](talk-to-us-movie-script-v0.8.md).
+- **Preserved previous versions:** [Movie Script v0.7](talk-to-us-movie-script-v0.7.md), [Movie Script v0.6](talk-to-us-movie-script-v0.6.md), [Movie Script v0.5](talk-to-us-movie-script-v0.5.md), [Movie Script v0.4](talk-to-us-movie-script-v0.4.md), [Movie Script v0.3](talk-to-us-movie-script-v0.3.md), [Movie Script v0.2](talk-to-us-movie-script-v0.2.md) and [Movie Script v0.1](talk-to-us-movie-script-v0.1.md), unchanged.
+
+Version 0.8 aligns the upright title and introduction with the near edge and vanishing point of the glass invitation. The full mint stroke continues its left rim. [Approved picture](https://github.com/fikilek/ireps-rules/blob/7a09bb48f0df1eca41e140f94500e21dfdfda07b/ui-rules/references/talk-to-us-upright-glass-v0.10.png) · [Canonical overlay rules](https://github.com/fikilek/ireps-rules/blob/7a09bb48f0df1eca41e140f94500e21dfdfda07b/ui-rules/talk-to-us-lounge-overlay-v0.10.md)
 
 Version 0.7 moves the complete glass invitation beneath the introduction and reverses its angle. The optional voice attachment is inside the form. The Revenue Protection play/pause, volume and full-sound controls sit at bottom right. [Canonical overlay rules](https://github.com/fikilek/ireps-rules/blob/cecfeb5af8e42b39814cd542bd3949719ba0ae44/ui-rules/talk-to-us-lounge-overlay-v0.9.md)
 

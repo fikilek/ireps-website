@@ -1,3 +1,10 @@
+@font-face {
+  font-family: "Lounge Instrument Serif";
+  src: url("../../assets/talk-to-us/InstrumentSerif-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 .talk-lounge {
   position: fixed;
   inset: 0;
@@ -29,23 +36,82 @@
   z-index: 2;
 }
 .lounge-copy {
+  --glass-width: min(19.9vw, 36svh);
   left: 4.56%;
   top: 18.23%;
   width: 38.1%;
+  container-type: inline-size;
   pointer-events: none;
 }
-.lounge-copy h1, .lounge-intro { margin: 0; padding: 0; }
-.lounge-copy h1 { margin-left: 4.87%; width: 84.21%; }
-.lounge-copy .lounge-intro { margin: 2.50% 0 0 3.61%; width: 81.06%; }
+.lounge-glass-frame {
+  position: relative;
+  width: var(--glass-width);
+  aspect-ratio: 225 / 212;
+  margin: 39.71% 0 0 3.2%;
+}
+.lounge-lettering {
+  position: absolute;
+  /* Intersection of the straight top and left rims in the approved glass artwork. */
+  left: calc(4.341% + .118px);
+  top: calc(.94% - .495px);
+  transform-origin: 0 0;
+  /* A unit step across or down the glass. Its depth scales with the button width,
+     so the baselines converge at the rim's vanishing point at every viewport size. */
+  transform: perspective(var(--glass-width)) matrix3d(
+    .96, .1018, -.183, 0,
+    .00894, 1, .00106, 0,
+    0, 0, 1, 0,
+    0, 0, 0, 1
+  );
+}
+.lounge-lettering h1, .lounge-intro, .lounge-mint-stroke {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+}
+.lounge-lettering h1 {
+  top: calc(-39.76cqw - .01852 * var(--glass-width));
+  left: -.005em;
+  color: #f7fafb;
+  font: normal 400 23.3575cqw/1 "Lounge Instrument Serif", Georgia, serif;
+  letter-spacing: -.012em;
+  white-space: pre;
+}
+.lounge-lettering h1 span {
+  color: transparent;
+  background: linear-gradient(159deg, #effff9 12%, #c7fae6 42%, #93edc1 77%, #a2f5cc 98%);
+  background-clip: text;
+}
+.lounge-intro {
+  top: calc(-15.5835cqw - .01373 * var(--glass-width));
+  left: 0;
+  width: 81.112cqw;
+}
 .lounge-copy img { display: block; width: 100%; height: auto; }
+.lounge-intro-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.lounge-mint-stroke {
+  left: -.25525cqw;
+  top: calc(-14.6634cqw - .01185 * var(--glass-width));
+  width: .5105cqw;
+  height: 10.841cqw;
+  border-radius: 999px;
+  background: linear-gradient(to bottom, #96ffb5, #91f9b4);
+}
 .talk-lounge button:focus-visible { outline: 2px solid #d3fff3; outline-offset: 3px; }
 .lounge-feedback {
   position: relative;
   display: block;
   container-type: inline-size;
-  width: min(19.9vw, 36svh);
-  aspect-ratio: 225 / 212;
-  margin: 2.5% 0 0 3.2%;
+  width: 100%;
+  height: 100%;
+  margin: 0;
   padding: 0;
   border: 0;
   border-radius: 11%;
@@ -181,8 +247,7 @@
 .lounge-form-shell::backdrop { background: transparent; }
 .lounge-form-shell iframe { width: 100%; height: 100%; border: 0; display: block; background: transparent; }
 @media (max-width: 600px), (max-aspect-ratio: 1/1) {
-  .lounge-copy { left: 1%; top: max(16px, 2.7svh, env(safe-area-inset-top)); width: 98%; }
-  .lounge-feedback { width: min(39vw, 260px); }
+  .lounge-copy { --glass-width: min(39vw, 260px); left: 1%; top: max(16px, 2.7svh, env(safe-area-inset-top)); width: 98%; }
   .talk-lounge::before {
     background: linear-gradient(180deg, #122b42b5, #0922328a 23%, transparent 46%, transparent 70%, #0c263c9e);
   }
@@ -205,8 +270,7 @@
   .lounge-footer .revenue-film__controls { gap: 8px; }
 }
 @media (max-height: 480px) and (min-aspect-ratio: 1/1) {
-  .lounge-copy { top: 5%; width: min(42%, 65svh); }
-  .lounge-feedback { width: min(17vw, 32svh); }
+  .lounge-copy { --glass-width: min(17vw, 32svh); top: 5%; width: min(42%, 65svh); }
   .lounge-footer { bottom: max(12px, env(safe-area-inset-bottom)); }
   .lounge-subtitles { bottom: 66px; }
 }
@@ -214,6 +278,20 @@
   .talk-lounge[data-emphasis="true"] img { animation: none; }
 }
 @media (forced-colors: active) {
+  .lounge-lettering h1 span { color: CanvasText; }
+  .lounge-mint-stroke { background: CanvasText; forced-color-adjust: none; }
+  .lounge-intro img { visibility: hidden; }
+  .lounge-intro-text {
+    inset: 0;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    white-space: normal;
+    padding-inline-start: 3.57cqw;
+    color: CanvasText;
+    font-size: 3.646cqw;
+    line-height: 1.2;
+  }
   .lounge-feedback { outline: 1px solid ButtonText; }
   .lounge-social-buttons button:disabled { border-color: GrayText; }
 }
