@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import approvedForm from "../../../docs/talk-to-us/talk-to-us-form/talk-to-us-form-preview-v0.2.html?raw";
+import { bindDevEnquiry } from "./bindDevEnquiry";
 
 // Keep the approved, local-only form and its draft in one document. Only its
 // stand-alone demo backdrop and launch buttons are unnecessary inside the film.
@@ -9,6 +10,16 @@ const embeddedForm = approvedForm
 html, body { background: transparent; }
 .scene, .stage { display: none; }
 </style></head>`);
+
+const devEndpoint = import.meta.env.MODE === "lounge-review"
+  ? import.meta.env.VITE_TALK_TO_US_DEV_SUBMIT_URL
+  : undefined;
+const devForm = embeddedForm
+  .replace("Preview confirmation", "Enquiry received")
+  .replace("<p>This simulates successful enquiry storage. No message or voice clip has been sent or saved.</p>", "")
+  .replace("Please check the highlighted fields. This preview has not sent anything.", "Please check the highlighted fields.")
+  .replace("FORM DESIGN v0.2 · No information is sent or saved.", "DEV · Use sample information")
+  .replace("</style>", "#preview-controls { display: none; } audio { width: 100%; } </style>");
 
 export default function LoungeFormPreview({ open, onClose }) {
   const shell = useRef(null);
@@ -21,6 +32,11 @@ export default function LoungeFormPreview({ open, onClose }) {
     panel.addEventListener("close", onClose);
     return () => panel.removeEventListener("close", onClose);
   }, [ready, onClose]);
+
+  useEffect(() => {
+    if (!ready || !devEndpoint) return;
+    return bindDevEnquiry(frame.current.contentDocument, devEndpoint);
+  }, [ready]);
 
   useEffect(() => {
     const container = shell.current;
@@ -41,7 +57,7 @@ export default function LoungeFormPreview({ open, onClose }) {
   return (
     <dialog ref={shell} className="lounge-form-shell" aria-label="Talk to us"
       onCancel={event => { event.preventDefault(); onClose(); }}>
-      <iframe ref={frame} title="Talk to Us enquiry form" srcDoc={embeddedForm}
+      <iframe ref={frame} title="Talk to Us enquiry form" srcDoc={devEndpoint ? devForm : embeddedForm}
         onLoad={() => setReady(true)} />
     </dialog>
   );
