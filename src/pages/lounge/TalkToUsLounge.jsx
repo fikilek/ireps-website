@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import FilmSoundButton from "../../components/FilmSoundButton";
+import FilmControls from "../../components/FilmControls";
+import useFilmSound from "../../components/useFilmSound";
 import LoungeFormPreview from "./LoungeFormPreview";
 import movie from "../../assets/talk-to-us/opening.mp4";
 import captions from "../../assets/talk-to-us/opening.en.vtt?url";
@@ -7,8 +8,6 @@ import entryPoster from "../../assets/talk-to-us/entry.webp";
 import seatedPoster from "../../assets/talk-to-us/seated.webp";
 import titleArt from "../../assets/talk-to-us/title.png";
 import introArt from "../../assets/talk-to-us/intro.png";
-import openArt from "../../assets/talk-to-us/open-form.png";
-import voiceArt from "../../assets/talk-to-us/voice-clip.png";
 import glassArt from "../../../docs/talk-to-us/references/talk-to-us-floating-invitation-v0.2.png";
 import facebookArt from "../../assets/talk-to-us/facebook.png";
 import instagramArt from "../../assets/talk-to-us/instagram.png";
@@ -30,13 +29,13 @@ export default function TalkToUsLounge() {
   const activeForm = useRef(false);
   const resumeOnClose = useRef(false);
   const [start] = useState(() => window.location.hash === "#scene-06" ? sceneSixStart : 0);
-  const [soundOn, setSoundOn] = useState(false);
+  const mutedBeforeForm = useRef(true);
   const [playing, setPlaying] = useState(false);
   const [showCaptions, setShowCaptions] = useState(false);
   const [caption, setCaption] = useState("");
   const [emphasize, setEmphasize] = useState(false);
   const [failed, setFailed] = useState(false);
-  const [formRequest, setFormRequest] = useState(null);
+  const [formOpen, setFormOpen] = useState(false);
   const [formMounted, setFormMounted] = useState(false);
 
   useEffect(() => {
@@ -87,25 +86,34 @@ export default function TalkToUsLounge() {
     };
   }, [start]);
 
+  function playFilm() {
+    const player = film.current;
+    player.play().catch(() => { if (player.error) setFailed(true); });
+  }
+  const sound = useFilmSound(film, playFilm, true);
+
   function togglePlayback() {
     const player = film.current;
     if (!player.paused && !player.ended) { player.pause(); return; }
     if (player.ended) player.currentTime = start;
-    player.play().catch(() => { if (player.error) setFailed(true); });
+    playFilm();
   }
 
-  function openForm(event, entry) {
+  function openForm(event) {
     opener.current = event.currentTarget;
     activeForm.current = true;
     const player = film.current;
     resumeOnClose.current = !player.paused && !player.ended;
+    mutedBeforeForm.current = player.muted;
     player.pause();
+    player.muted = true;
     setFormMounted(true);
-    setFormRequest(entry);
+    setFormOpen(true);
   }
   const closeForm = useCallback(() => {
     activeForm.current = false;
-    setFormRequest(null);
+    setFormOpen(false);
+    film.current.muted = mutedBeforeForm.current;
     if (resumeOnClose.current && !document.hidden && !window.matchMedia(motionQuery).matches) {
       film.current.play().catch(() => {});
     }
@@ -116,7 +124,7 @@ export default function TalkToUsLounge() {
   return (
     <main className="talk-lounge" data-emphasis={emphasize} aria-labelledby="lounge-heading">
       <video ref={film} className="lounge-film" src={movie}
-        poster={start ? seatedPoster : entryPoster} muted={!soundOn || Boolean(formRequest)}
+        poster={start ? seatedPoster : entryPoster} muted onVolumeChange={sound.syncSound}
         playsInline preload="auto" aria-label="iREPS Talk to Us lounge movie"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)}
@@ -131,20 +139,13 @@ export default function TalkToUsLounge() {
       <section className="lounge-copy" aria-labelledby="lounge-heading">
         <h1 id="lounge-heading"><img src={titleArt} alt="Talk to us" /></h1>
         <p className="lounge-intro"><img src={introArt} alt={introduction} /></p>
-        <div className="lounge-actions">
-          <button type="button" className="lounge-open" aria-haspopup="dialog"
-            onClick={event => openForm(event, "form")}><img src={openArt} alt="Open Form" /></button>
-          <button type="button" className="lounge-voice" aria-haspopup="dialog"
-            onClick={event => openForm(event, "voice")}><img src={voiceArt} alt="Send Voice Clip" /></button>
-        </div>
+        <button type="button" className="lounge-feedback" aria-haspopup="dialog"
+          aria-label="Leave Feedback or Request a Discussion" onClick={openForm}>
+          <span className="lounge-glass" aria-hidden="true">
+            <span className="lounge-glass-back" /><img src={glassArt} alt="" />
+          </span>
+        </button>
       </section>
-
-      <button type="button" className="lounge-feedback" aria-haspopup="dialog"
-        aria-label="Leave Feedback or Request a Discussion" onClick={event => openForm(event, "form")}>
-        <span className="lounge-glass" aria-hidden="true">
-          <span className="lounge-glass-back" /><img src={glassArt} alt="" />
-        </span>
-      </button>
 
       {showCaptions && caption && <p className="lounge-subtitles">{caption}</p>}
       {failed && <p className="lounge-media-error" role="status">The lounge movie could not load.</p>}
@@ -158,18 +159,12 @@ export default function TalkToUsLounge() {
             </button>
           ))}</div>
         </div>
-        <div className="lounge-playback" role="group" aria-label="Movie playback">
-          <button type="button" aria-label={playing ? "Pause" : "Play"} title={playing ? "Pause" : "Play"}
-            onClick={togglePlayback} disabled={failed}>
-            <span className="revenue-film__playback-icon" aria-hidden="true" data-action={playing ? "pause" : "play"} />
-          </button>
-          <button type="button" aria-label="Captions" title="Captions" aria-pressed={showCaptions}
-            onClick={() => setShowCaptions(value => !value)}>CC</button>
-        </div>
-        <FilmSoundButton videoRef={film} muted={!soundOn} paused={!playing}
-          onToggle={() => setSoundOn(value => !value)} audioLevels={soundLevels} />
+        <button type="button" className="lounge-captions" aria-label="Captions" title="Captions"
+          aria-pressed={showCaptions} onClick={() => setShowCaptions(value => !value)}>CC</button>
+        <FilmControls videoRef={film} paused={!playing} onTogglePlayback={togglePlayback}
+          sound={sound} audioLevels={soundLevels} disabled={failed} />
       </div>
-      {formMounted && <LoungeFormPreview request={formRequest} onClose={closeForm} />}
+      {formMounted && <LoungeFormPreview open={formOpen} onClose={closeForm} />}
     </main>
   );
 }

@@ -73,20 +73,21 @@
   right: max(1rem, env(safe-area-inset-right));
 }
 
-.revenue-film .revenue-film__icon-button {
+.revenue-film__controls .revenue-film__icon-button {
   display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
   padding: 0;
-  border-color: #647b88;
+  border: 1px solid #647b88;
+  cursor: pointer;
   border-radius: 50%;
   background: #101b25;
   color: #f0f7f7;
 }
 
-.revenue-film .revenue-film__icon-button:hover,
-.revenue-film .revenue-film__icon-button[aria-expanded="true"] {
+.revenue-film__controls .revenue-film__icon-button:hover,
+.revenue-film__controls .revenue-film__icon-button[aria-expanded="true"] {
   border-color: #65ddd7;
   background: #173541;
 }

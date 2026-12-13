@@ -2,15 +2,16 @@
 
 ## Current rules
 
-**Current rules: [v0.7 — Formal Rules Architecture](talk-to-us-form-rules-v0.7.md), submitted for owner review.**
+**Current rules [v0.8 — Lounge form entry](talk-to-us-form-rules-v0.8.md).**
 
-The unversioned [talk-to-us-form-rules.md](talk-to-us-form-rules.md) is the current entry point and is byte-for-byte identical to v0.7. The completed v0.6 business baseline remains preserved without regression. v0.7 formalises responsibilities and does not authorise production implementation. The owner's later instruction on 12 December 2026 separately authorised the private UI design exercise; its v0.2 prototype is linked below.
+The [current entry point](talk-to-us-form-rules.md) is byte-for-byte identical to v0.8. The owner confirmed one left-hand glass entry and the optional voice attachment inside the form. See the [overlay rules](https://github.com/fikilek/ireps-rules/blob/cecfeb5af8e42b39814cd542bd3949719ba0ae44/ui-rules/talk-to-us-lounge-overlay-v0.9.md).
 
 ## Rules version register
 
 | Version | Source commit | Position |
 | --- | --- | --- |
-| [v0.7](talk-to-us-form-rules-v0.7.md) | `62162fb` | Current: FORM RULES, CLOUD FUNCTION RULES and UI RULES; shared business contract, stable document-scoped IDs, acceptance criteria and traceability; owner review pending. |
+| [v0.8](talk-to-us-form-rules-v0.8.md) | `6e44684e847f47ad38bd3175225aef04706030a4` | Current. Single glass entry and in-form voice attachment. |
+| [v0.7](talk-to-us-form-rules-v0.7.md) | `62162fb` | Historical: FORM RULES, CLOUD FUNCTION RULES and UI RULES; shared business contract, stable document-scoped IDs, acceptance criteria and traceability; owner review pending. |
 | [v0.6](talk-to-us-form-rules-v0.6.md) | `dbfb8ef` | Historical completed business baseline: approved form requirements/submission combinations and public design/prototype v0.2; preserved unchanged. |
 | [v0.5](talk-to-us-form-rules-v0.5.md) | `a5fda9d` | Historical: day-one notification channels and private statistics/activity/analytics UI. |
 | [v0.4](talk-to-us-form-rules-v0.4.md) | `ee0af16` | Historical: owner-confirmed iREPS office address. |
@@ -64,7 +65,8 @@ Historical snapshots and all existing designs, HTML, screenshots and reports wer
 | File | SHA-256 |
 | --- | --- |
 | talk-to-us-form-rules-v0.7.md | 52FC76D68FA6EE75B169FC5D539A0EB20C95F7D69AD959D17F22F37353CED780 |
-| talk-to-us-form-rules.md | 52FC76D68FA6EE75B169FC5D539A0EB20C95F7D69AD959D17F22F37353CED780 |
+| talk-to-us-form-rules-v0.8.md (Git bytes) | 62701C6D996C3A8825B36B24A6D35E1B25E1FC416D2D4463CC4B61A6E5CBC0A2 |
+| talk-to-us-form-rules.md (Git bytes) | 62701C6D996C3A8825B36B24A6D35E1B25E1FC416D2D4463CC4B61A6E5CBC0A2 |
 | Preserved talk-to-us-form-rules-v0.6.md | CAFEDAD7802665DEC1B3EAB759D21439AFCFE512B1C6BEDE1DB03F72A0783039 |
 
 ## Versioning rule

@@ -1,5 +1,6 @@
-import { useEffect, useId, useRef, useState } from "react";
-import FilmSoundButton from "./FilmSoundButton";
+import { useEffect, useRef, useState } from "react";
+import FilmControls from "./FilmControls";
+import useFilmSound from "./useFilmSound";
 import "./RevenueProtectionFilm.css";
 
 const filmUrl = import.meta.env.VITE_REVENUE_PROTECTION_VIDEO_URL
@@ -20,83 +21,9 @@ function playErrorState(previous, error) {
   return previous === "failed" || error.name !== "NotAllowedError" ? "failed" : "blocked";
 }
 
-function supportsVolumeAdjustment() {
-  const probe = document.createElement("video");
-  try {
-    probe.volume = 0.5;
-    return probe.volume === 0.5;
-  } catch {
-    return false;
-  }
-}
-
-function FilmVolumeControl({ volume, onVolumeChange }) {
-  const [open, setOpen] = useState(false);
-  const [supported, setSupported] = useState(null);
-  const buttonRef = useRef(null);
-  const panelId = useId();
-  const sliderId = useId();
-
-  return (
-    <div
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
-      }}
-      onKeyDown={(event) => {
-        if (open && event.key === "Escape") {
-          setOpen(false);
-          buttonRef.current.focus();
-        }
-      }}
-    >
-      <button
-        type="button"
-        className="revenue-film__icon-button"
-        ref={buttonRef}
-        aria-label="Volume"
-        title="Volume"
-        aria-expanded={open}
-        aria-controls={panelId}
-        onClick={() => {
-          if (supported === null) setSupported(supportsVolumeAdjustment());
-          setOpen(!open);
-        }}
-      >
-        <span className="revenue-film__volume-icon" aria-hidden="true"><span /></span>
-      </button>
-      <div id={panelId} className="revenue-film__volume-panel" hidden={!open}>
-        {supported ? (
-          <>
-            <div className="revenue-film__volume-level">
-              <label htmlFor={sliderId}>Film volume</label>
-              <span aria-hidden="true">{volume}%</span>
-            </div>
-            <input
-              id={sliderId}
-              type="range"
-              min="0"
-              max="100"
-              step="1"
-              value={volume}
-              aria-valuetext={`${volume}%`}
-              onChange={(event) => onVolumeChange(event.currentTarget.valueAsNumber)}
-            />
-          </>
-        ) : (
-          <p role="status">Use your device’s volume buttons to adjust the sound.</p>
-        )}
-      </div>
-    </div>
-  );
-}
-
 function FilmPlayback({ videoRef, onReady, onRetry }) {
-  const lastAudibleLevel = useRef(1);
   const [playback, setPlayback] = useState("loading");
   const [paused, setPaused] = useState(true);
-  const [muted, setMuted] = useState(false);
-  const [volume, setVolume] = useState(100);
-  const [soundChosen, setSoundChosen] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -140,36 +67,7 @@ function FilmPlayback({ videoRef, onReady, onRetry }) {
     }
   }
 
-  function toggleSound() {
-    const video = videoRef.current;
-    const wasPlaying = !video.paused;
-    setSoundChosen(true);
-    if (video.muted || video.volume === 0) {
-      if (video.volume === 0) video.volume = lastAudibleLevel.current;
-      video.muted = false;
-      if (wasPlaying) resumeFilm();
-    } else {
-      video.muted = true;
-    }
-  }
-
-  function changeVolume(level) {
-    const video = videoRef.current;
-    const wasPlaying = !video.paused;
-    video.volume = level / 100;
-    setSoundChosen(true);
-    if (level > 0) lastAudibleLevel.current = video.volume;
-    if (level > 0 && video.muted) {
-      video.muted = false;
-      if (wasPlaying) resumeFilm();
-    }
-  }
-
-  function syncSound({ currentTarget: video }) {
-    setMuted(video.muted || video.volume === 0);
-    setVolume(Math.round(video.volume * 100));
-    if (video.volume > 0) lastAudibleLevel.current = video.volume;
-  }
+  const sound = useFilmSound(videoRef, resumeFilm);
 
   if (playback === "failed") {
     return (
@@ -192,7 +90,7 @@ function FilmPlayback({ videoRef, onReady, onRetry }) {
         preload="auto"
         disablePictureInPicture
         disableRemotePlayback
-        onVolumeChange={syncSound}
+        onVolumeChange={sound.syncSound}
         onPlay={() => setPaused(false)}
         onPause={() => setPaused(true)}
         onPlaying={() => setPlayback("playing")}
@@ -215,29 +113,8 @@ function FilmPlayback({ videoRef, onReady, onRetry }) {
         </button>
       )}
       {playback === "playing" && (
-        <div
-          className="revenue-film__controls"
-          role="group"
-          aria-label="Film controls"
-          data-paused={paused}
-        >
-          <button
-            type="button"
-            className="revenue-film__icon-button"
-            aria-label={paused ? "Play" : "Pause"}
-            title={paused ? "Play" : "Pause"}
-            onClick={togglePlayback}
-          >
-            <span
-              className="revenue-film__playback-icon"
-              data-action={paused ? "play" : "pause"}
-              aria-hidden="true"
-            />
-          </button>
-          <FilmVolumeControl volume={volume} onVolumeChange={changeVolume} />
-          <FilmSoundButton videoRef={videoRef} muted={muted} paused={paused}
-            prompt={muted && !soundChosen} onToggle={toggleSound} />
-        </div>
+        <FilmControls videoRef={videoRef} paused={paused} onTogglePlayback={togglePlayback}
+          sound={sound} promptWhenMuted />
       )}
     </>
   );

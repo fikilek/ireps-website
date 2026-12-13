@@ -3,12 +3,14 @@ import approvedForm from "../../../docs/talk-to-us/talk-to-us-form/talk-to-us-fo
 
 // Keep the approved, local-only form and its draft in one document. Only its
 // stand-alone demo backdrop and launch buttons are unnecessary inside the film.
-const embeddedForm = approvedForm.replace("</head>", `<style>
+const embeddedForm = approvedForm
+  .replace(" The live site will use the same recorder as Send Voice Clip in the lounge.", "")
+  .replace("</head>", `<style>
 html, body { background: transparent; }
 .scene, .stage { display: none; }
 </style></head>`);
 
-export default function LoungeFormPreview({ request, onClose }) {
+export default function LoungeFormPreview({ open, onClose }) {
   const shell = useRef(null);
   const frame = useRef(null);
   const [ready, setReady] = useState(false);
@@ -22,7 +24,7 @@ export default function LoungeFormPreview({ request, onClose }) {
 
   useEffect(() => {
     const container = shell.current;
-    if (!request) {
+    if (!open) {
       if (container.open) container.close();
       return;
     }
@@ -32,18 +34,9 @@ export default function LoungeFormPreview({ request, onClose }) {
     const doc = frame.current.contentDocument;
     const panel = doc.getElementById("panel");
     if (!panel.open) doc.getElementById("open-primary").click();
-    if (request === "voice") {
-      doc.getElementById("done").hidden = true;
-      doc.getElementById("entry").hidden = false;
-      const record = doc.getElementById("record");
-      if (record.getAttribute("aria-expanded") !== "true") record.click();
-      record.scrollIntoView({ block: "center" });
-      record.focus({ preventScroll: true });
-    } else {
-      const first = doc.getElementById("done").hidden ? "reason" : "return";
-      doc.getElementById(first).focus();
-    }
-  }, [ready, request]);
+    const first = doc.getElementById("done").hidden ? "reason" : "return";
+    doc.getElementById(first).focus();
+  }, [ready, open]);
 
   return (
     <dialog ref={shell} className="lounge-form-shell" aria-label="Talk to us"

@@ -2,10 +2,10 @@
 
 ## Movie script
 
-- **Current script:** [Movie Script v0.6, including the complete Scene 06 feedback button](talk-to-us-movie-script-v0.6.md).
-- **Preserved previous versions:** [Movie Script v0.5](talk-to-us-movie-script-v0.5.md), [Movie Script v0.4](talk-to-us-movie-script-v0.4.md), [Movie Script v0.3](talk-to-us-movie-script-v0.3.md), [Movie Script v0.2](talk-to-us-movie-script-v0.2.md) and [Movie Script v0.1](talk-to-us-movie-script-v0.1.md), unchanged.
+- **Current script:** [Movie Script v0.7, single left-hand glass form entry and Revenue Protection playback controls](talk-to-us-movie-script-v0.7.md).
+- **Preserved previous versions:** [Movie Script v0.6](talk-to-us-movie-script-v0.6.md), [Movie Script v0.5](talk-to-us-movie-script-v0.5.md), [Movie Script v0.4](talk-to-us-movie-script-v0.4.md), [Movie Script v0.3](talk-to-us-movie-script-v0.3.md), [Movie Script v0.2](talk-to-us-movie-script-v0.2.md) and [Movie Script v0.1](talk-to-us-movie-script-v0.1.md), unchanged.
 
-Version 0.6 preserves the full pictured feedback-button face as a single action. Facebook, Instagram and LinkedIn stay visible and inactive until their official destinations are supplied. The current layout removes the two audio pills and their divider from the left overlay. Open Form and Send Voice Clip stay together below the introduction. The [standard circular iREPS sound button](references/talk-to-us-movie-sound-v0.4.png) controls the complete soundtrack from the bottom right, level with the social links. See the [versioned overlay rules](https://github.com/fikilek/ireps-rules/blob/2b52317de7cf172ec4c3421d484a732fb89dbda1/ui-rules/talk-to-us-lounge-overlay-v0.7.md#owner-confirmed-button-placement).
+Version 0.7 moves the complete glass invitation beneath the introduction and reverses its angle. The optional voice attachment is inside the form. The Revenue Protection play/pause, volume and full-sound controls sit at bottom right. [Canonical overlay rules](https://github.com/fikilek/ireps-rules/blob/cecfeb5af8e42b39814cd542bd3949719ba0ae44/ui-rules/talk-to-us-lounge-overlay-v0.9.md)
 
 Version 0.3 incorporates the owner's visual-reference and interaction corrections. The host and visitor use separate seats matching the primary lounge image. The opening story and dialogue remain as in v0.2.
 
@@ -13,7 +13,7 @@ Version 0.3 incorporates the owner's visual-reference and interaction correction
 
 Build the marketing preview with `npm run build -- --mode lounge-review`. In this build the hero door opens the 40-second film at `/talk-to-us`. Use `/talk-to-us#scene-06` to review the seated exchange from 00:36. The opening plays once. The later continuous orbit has its own production scene.
 
-The two form buttons share the approved v0.2 design preview and its current-visit draft. Send Voice Clip opens its attachment area. The form identifies simulated outcomes explicitly. The regular website build retains the interim contact page.
+The single glass button opens the approved v0.2 form design and its current-visit draft. The optional voice attachment is inside that form. The form identifies simulated outcomes explicitly. The regular website build retains the interim contact page.
 
 ## Movie implementation plan
 
@@ -51,7 +51,7 @@ Plan, script, form and UI versions remain independent. All prior versioned asset
 
 - **Authoritative room appearance and furniture arrangement:** [iREPS TalkToUs — Futuristic Lounge Connection](iREPS%20TalkToUs_%20Futuristic%20Lounge%20Connection.png).
 - **Illustration only:** [Room layout](room-layout.png). Its same-couch seating, wall positions and dashed camera route do not override the primary lounge image.
-- **Two buttons, one form:** Open Form and the floating glass invitation button both open the same Talk to Us form. The floating invitation is one clickable button, with no editable fields; the actual form opens only after either button is selected.
+- **One glass form button:** The slanted glass face below the introduction opens the shared enquiry form, including its optional voice attachment.
 - **Brand wall:** the existing official iREPS space-logo video plays continuously in the feature-wall logo position shown in the primary image.
 - **Video and interface:** the automatic slow room orbit provides the cinematic background; sharp website overlays provide form, voice, social and audio interactions.
 
