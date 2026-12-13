@@ -7,7 +7,7 @@ import captions from "../../assets/talk-to-us/opening.en.vtt?url";
 import entryPoster from "../../assets/talk-to-us/entry.webp";
 import seatedPoster from "../../assets/talk-to-us/seated.webp";
 import introArt from "../../assets/talk-to-us/intro-upright.png";
-import glassArt from "../../../docs/talk-to-us/references/talk-to-us-floating-invitation-v0.2.png";
+import glassArt from "../../assets/talk-to-us/glass-face-flat.png";
 import facebookArt from "../../assets/talk-to-us/facebook.png";
 import instagramArt from "../../assets/talk-to-us/instagram.png";
 import linkedInArt from "../../assets/talk-to-us/linkedin.png";
@@ -156,20 +156,26 @@ export default function TalkToUsLounge() {
       <div className="lounge-content-area">
         <section className="lounge-copy" aria-labelledby="lounge-heading">
           <div className="lounge-glass-frame">
-            <div className="lounge-lettering">
+            <div className="lounge-glass-plane">
               <h1 id="lounge-heading">Talk <span>to us</span></h1>
               <p className="lounge-intro">
                 <img src={introArt} alt="" />
                 <span className="lounge-intro-text">{introduction}</span>
               </p>
               <span className="lounge-mint-stroke" aria-hidden="true" />
+              <button type="button" className="lounge-feedback" aria-haspopup="dialog"
+                aria-label="Leave Feedback or Request a Discussion" onClick={openForm}>
+                <span className="lounge-glass" aria-hidden="true"><img src={glassArt} alt="" /></span>
+              </button>
+              <div className="lounge-social" role="group" aria-label="Connect with iREPS">
+                <p>Connect with <em>iREPS</em></p>
+                <div className="lounge-social-buttons">{socialPlatforms.map(([name, art]) => (
+                  <button key={name} type="button" disabled aria-label={name} title={name}>
+                    <span className="lounge-social-face" aria-hidden="true"><img src={art} alt="" /></span>
+                  </button>
+                ))}</div>
+              </div>
             </div>
-            <button type="button" className="lounge-feedback" aria-haspopup="dialog"
-              aria-label="Leave Feedback or Request a Discussion" onClick={openForm}>
-              <span className="lounge-glass" aria-hidden="true">
-                <span className="lounge-glass-back" /><img src={glassArt} alt="" />
-              </span>
-            </button>
           </div>
         </section>
       </div>
@@ -178,14 +184,6 @@ export default function TalkToUsLounge() {
       {failed && <p className="lounge-media-error" role="status">The lounge movie could not load.</p>}
 
       <div className="lounge-footer">
-        <div className="lounge-social" role="group" aria-label="Connect with iREPS">
-          <p>Connect with <em>iREPS</em></p>
-          <div className="lounge-social-buttons">{socialPlatforms.map(([name, art]) => (
-            <button key={name} type="button" disabled aria-label={name} title={name}>
-              <span className="lounge-social-face" aria-hidden="true"><img src={art} alt="" /></span>
-            </button>
-          ))}</div>
-        </div>
         <button type="button" className="lounge-captions" aria-label="Captions" title="Captions"
           aria-pressed={showCaptions} onClick={() => setShowCaptions(value => !value)}>CC</button>
         <FilmControls videoRef={film} paused={!playing} onTogglePlayback={togglePlayback}
