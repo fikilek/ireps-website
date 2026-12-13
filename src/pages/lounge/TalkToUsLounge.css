@@ -7,9 +7,8 @@
 }
 .talk-lounge {
   --social-gutter: clamp(8px, 1.35vw, 20px);
-  --social-label-size: clamp(13px, 1.05vw, 20px);
   --social-target-height: 70px;
-  --social-height: calc(1.3 * var(--social-label-size) + 4px + var(--social-target-height));
+  --column-gap: clamp(8px, min(1.6vw, 2.55svh), 24px);
   --lounge-indent: max(4.2vw, env(safe-area-inset-left));
   --footer-bottom: max(21px, 9.75svh, env(safe-area-inset-bottom));
   --copy-top: 18.23svh;
@@ -64,33 +63,43 @@
   min-height: env(safe-area-inset-top);
 }
 .lounge-copy {
+  /* The approved line starts 8px left of the T and glass, including its 1.5px stroke. */
+  --line-gap: 6.5px;
+  --line-width: 1.5px;
   --preferred-glass-width: min(19.9vw, 36svh);
   --preferred-copy-width: 38.1%;
   --glass-width: clamp(110px, var(--preferred-glass-width), 52cqh);
-  /* The glass and social group are in normal flow. Reserve room above them for the heading. */
-  --space-for-title: calc(100cqh - var(--social-height) - .928614 * var(--glass-width) - 7px);
+  /* Reserve space for three equal gaps, the glass and the social controls on short screens. */
+  --space-for-type: calc(100cqh - var(--social-target-height) - 3 * var(--column-gap) - .928614 * var(--glass-width) - 7px);
   position: relative;
   display: flow-root;
   flex: none;
-  margin-left: var(--lounge-indent);
-  width: min(var(--preferred-copy-width), 115cqh, var(--space-for-title) / .3971);
+  margin-left: max(var(--lounge-indent), calc(env(safe-area-inset-left) + var(--line-gap) + var(--line-width) + 2px));
+  width: min(var(--preferred-copy-width), 115cqh, var(--space-for-type) / .291);
   container-type: inline-size;
   pointer-events: none;
 }
 .lounge-glass-frame {
   position: relative;
   width: var(--glass-width);
-  margin: 39.71% 0 0;
-  /* Place the artwork’s near rim, inset inside its transparent bitmap, on the social rule. */
-  transform: translateX(calc(-4.341% - .118px + 1px));
+  margin-left: 1px;
 }
 .lounge-glass-plane {
+  --heading-size: 23.3575cqw;
+  --intro-width: 81.112cqw;
+  --social-target-width: clamp(66px, calc(145px - .44 * var(--glass-width)), 98px);
+  --social-face-size: clamp(48px, .8 * var(--social-target-width), 64px);
+  /* The intro’s visible lines occupy rows 15–330 of its 2225px-wide artwork. */
+  --intro-height: calc(var(--intro-width) * 316 / 2225);
+  --form-top: calc(.75 * var(--heading-size) + var(--intro-height) + 2 * var(--column-gap));
   position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  row-gap: var(--column-gap);
   width: calc(1.103841 * var(--glass-width));
-  /* Intersection of the straight top and left rims in the approved glass artwork. */
-  left: calc(4.341% + .118px);
   top: calc(.008857 * var(--glass-width) - .495px);
-  transform-origin: 0 0;
+  transform-origin: 0 var(--form-top);
   /* A unit step across or down the glass. Its depth scales with the button width,
      so the baselines converge at the rim's vanishing point at every viewport size. */
   transform: perspective(var(--glass-width)) matrix3d(
@@ -100,16 +109,25 @@
     0, 0, 0, 1
   );
 }
-.lounge-glass-plane h1, .lounge-intro, .lounge-mint-stroke {
+.lounge-glass-plane::before {
+  content: "";
   position: absolute;
-  margin: 0;
-  padding: 0;
+  right: calc(100% + var(--line-gap));
+  top: 0;
+  bottom: calc(var(--social-target-height) - var(--social-face-size));
+  width: var(--line-width);
+  border-radius: 999px;
+  background: #80e7be;
+  pointer-events: none;
 }
 .lounge-glass-plane h1 {
-  top: calc(-39.76cqw - .01852 * var(--glass-width));
+  position: relative;
+  margin: 0;
+  /* Fit the visible upright lettering to the row, including the tall lowercase l. */
+  top: .025em;
   left: -.005em;
   color: #f7fafb;
-  font: normal 400 23.3575cqw/1 "Lounge Instrument Serif", Georgia, serif;
+  font: normal 400 var(--heading-size)/.75 "Lounge Instrument Serif", Georgia, serif;
   letter-spacing: -.012em;
   white-space: pre;
 }
@@ -119,11 +137,18 @@
   background-clip: text;
 }
 .lounge-intro {
-  top: calc(-15.5835cqw - .01373 * var(--glass-width));
-  left: 0;
-  width: 81.112cqw;
+  position: relative;
+  margin: 0;
+  width: var(--intro-width);
+  height: var(--intro-height);
 }
 .lounge-copy img { display: block; width: 100%; height: auto; }
+.lounge-intro img {
+  position: absolute;
+  /* The first painted letter starts 100px inside the 2225px-wide image. */
+  left: calc(-100 / 2225 * 100%);
+  top: calc(-15 / 316 * 100%);
+}
 .lounge-intro-text {
   position: absolute;
   width: 1px;
@@ -131,14 +156,6 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
-}
-.lounge-mint-stroke {
-  left: -.25525cqw;
-  top: calc(-14.6634cqw - .01185 * var(--glass-width));
-  width: .5105cqw;
-  height: 10.841cqw;
-  border-radius: 999px;
-  background: linear-gradient(to bottom, #96ffb5, #91f9b4);
 }
 .talk-lounge button:focus-visible { outline: 2px solid #d3fff3; outline-offset: 3px; }
 .lounge-feedback {
@@ -199,29 +216,14 @@
 }
 .lounge-footer button { pointer-events: auto; }
 .lounge-social {
-  position: relative;
-  width: max-content;
-  padding-left: var(--social-gutter);
-}
-.lounge-social::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 2px;
-  background: #80e7be;
-}
-.lounge-social p { font-size: var(--social-label-size); line-height: 1.3; margin: 0 0 4px; }
-.lounge-social-buttons {
-  --target-width: clamp(66px, calc(145px - .44 * var(--glass-width)), 98px);
-  --face-size: clamp(48px, .8 * var(--target-width), 64px);
   display: flex;
   width: max-content;
   gap: clamp(3px, .42vw, 7px);
 }
-.lounge-social-buttons button {
+.lounge-social button {
   display: grid;
   place-items: start;
-  width: var(--target-width);
+  width: var(--social-target-width);
   height: var(--social-target-height);
   border: 0;
   padding: 0;
@@ -238,12 +240,12 @@
   backdrop-filter: blur(7px);
 }
 .lounge-social-face {
-  width: var(--face-size);
-  height: var(--face-size);
+  width: var(--social-face-size);
+  height: var(--social-face-size);
   pointer-events: none;
 }
-.lounge-social-buttons button:disabled { opacity: 1; cursor: default; }
-.lounge-social-buttons img { width: 26px; height: 28px; object-fit: contain; }
+.lounge-social button:disabled { opacity: 1; cursor: default; }
+.lounge-social img { width: 26px; height: 28px; object-fit: contain; }
 .lounge-captions {
   grid-column: 2;
   min-width: 44px;
@@ -299,6 +301,7 @@
 @media (max-width: 600px), (max-aspect-ratio: 1/1) {
   .talk-lounge {
     --social-gutter: 8px;
+    --column-gap: clamp(8px, min(4vw, 2.55svh), 24px);
     --lounge-indent: max(calc(5vw - var(--social-gutter)), env(safe-area-inset-left));
     --footer-bottom: max(22px, 5svh, env(safe-area-inset-bottom));
     --copy-top: max(16px, 2.7svh, env(safe-area-inset-top));
@@ -338,8 +341,8 @@
   .talk-lounge[data-emphasis="true"] img { animation: none; }
 }
 @media (forced-colors: active) {
+  .lounge-glass-plane::before { background: CanvasText; forced-color-adjust: none; }
   .lounge-glass-plane h1 span { color: CanvasText; }
-  .lounge-mint-stroke { background: CanvasText; forced-color-adjust: none; }
   .lounge-intro img { visibility: hidden; }
   .lounge-intro-text {
     inset: 0;
@@ -347,11 +350,10 @@
     height: auto;
     clip-path: none;
     white-space: normal;
-    padding-inline-start: 3.57cqw;
     color: CanvasText;
     font-size: 3.646cqw;
     line-height: 1.2;
   }
   .lounge-feedback { outline: 1px solid ButtonText; }
-  .lounge-social-buttons button:disabled .lounge-social-face { border-color: GrayText; }
+  .lounge-social button:disabled .lounge-social-face { border-color: GrayText; }
 }

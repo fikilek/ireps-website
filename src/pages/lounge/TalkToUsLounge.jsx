@@ -162,18 +162,16 @@ export default function TalkToUsLounge() {
                 <img src={introArt} alt="" />
                 <span className="lounge-intro-text">{introduction}</span>
               </p>
-              <span className="lounge-mint-stroke" aria-hidden="true" />
               <button type="button" className="lounge-feedback" aria-haspopup="dialog"
                 aria-label="Leave Feedback or Request a Discussion" onClick={openForm}>
                 <span className="lounge-glass" aria-hidden="true"><img src={glassArt} alt="" /></span>
               </button>
-              <div className="lounge-social" role="group" aria-label="Connect with iREPS">
-                <p>Connect with <em>iREPS</em></p>
-                <div className="lounge-social-buttons">{socialPlatforms.map(([name, art]) => (
+              <div className="lounge-social" role="group" aria-label="iREPS social media">
+                {socialPlatforms.map(([name, art]) => (
                   <button key={name} type="button" disabled aria-label={name} title={name}>
                     <span className="lounge-social-face" aria-hidden="true"><img src={art} alt="" /></span>
                   </button>
-                ))}</div>
+                ))}
               </div>
             </div>
           </div>

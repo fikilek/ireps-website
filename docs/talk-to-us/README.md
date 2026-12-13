@@ -13,7 +13,7 @@ Version 0.3 incorporates the owner's visual-reference and interaction correction
 
 ## Hosted Scene 06 review
 
-One projected HTML div holds the full left overlay from **Talk to us** through LinkedIn. The social label and buttons start at the glass invitation’s lower rim and share its vanishing point. The first lounge visit in a tab displays **Turn sound on** on the existing player. [Current overlay rules v0.13](https://github.com/fikilek/ireps-rules/blob/e09482b874d9ca787f16246e2c0afd40f38e7e57/ui-rules/talk-to-us-lounge-overlay-v0.13.md)
+One projected HTML div holds the full left overlay from **Talk to us** through LinkedIn. The heading, introduction, glass button and social row have equal vertical spacing. Their visible left edges share the approved line-to-form inset. The first lounge visit in a tab displays **Turn sound on** on the existing player. [Current overlay rules v0.14](https://github.com/fikilek/ireps-rules/blob/e8ece7cbf63e554a516955b2fd3c9ca98f1572e7/ui-rules/talk-to-us-lounge-overlay-v0.14.md)
 
 Build the marketing preview with `npm run build -- --mode lounge-review`. In this build the hero door opens the 40-second film at `/talk-to-us`. Use `/talk-to-us#scene-06` to review the seated exchange from 00:36. The opening plays once. The later continuous orbit has its own production scene.
 
