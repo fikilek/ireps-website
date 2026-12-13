@@ -1,10 +1,10 @@
 # iREPS TalkToUs Form — Formal Rules Architecture
 
-**Version:** 0.7
+**Version:** 0.8
 
-**Date:** 12 December 2026 (Africa/Johannesburg)
+**Date:** 13 December 2026 (Africa/Johannesburg)
 
-**Status:** Owner-confirmed v0.6 business baseline preserved; owner-directed v0.7 formalisation submitted for review. Engineering proposals and open decisions are not implementation approval.
+**Status:** Owner-approved lounge entry change. The existing form, backend and private UI requirements retain their recorded review positions.
 
 **Current entry point:** [talk-to-us-form-rules.md](talk-to-us-form-rules.md)
 
@@ -14,11 +14,11 @@
 
 This is the authoritative TalkToUs form rules document for three responsible components: **FORM RULES**, **CLOUD FUNCTION RULES** and **UI RULES**. Backend responsibilities may be delivered by several coordinated functions/services; this document does not prescribe one deployed function.
 
-The completed [v0.6 business baseline](talk-to-us-form-rules-v0.6.md) is immutable: content revision `dbfb8ef0a6bc4c326930aa258e51da81c7f47ce9`, publication revision `9fa78bb26dd7d942b45bf888ac782fe9f88e1d1a`, SHA-256 **CAFEDAD7802665DEC1B3EAB759D21439AFCFE512B1C6BEDE1DB03F72A0783039**. Rules v0.1–v0.6, public designs/prototypes, screenshots and existing verification reports remain unchanged. The unversioned current file must be byte-for-byte identical to this v0.7 snapshot; the README records the first content revision, avoiding a circular self-hash.
+The completed [v0.6 business baseline](talk-to-us-form-rules-v0.6.md) is immutable: content revision `dbfb8ef0a6bc4c326930aa258e51da81c7f47ce9`, publication revision `9fa78bb26dd7d942b45bf888ac782fe9f88e1d1a`, SHA-256 **CAFEDAD7802665DEC1B3EAB759D21439AFCFE512B1C6BEDE1DB03F72A0783039**. Rules v0.1–v0.6, public designs/prototypes, screenshots and existing verification reports remain unchanged. The unversioned current file must be byte-for-byte identical to this v0.8 snapshot; the README records the first content revision, avoiding a circular self-hash.
 
-The public reception remains governed visually by the [primary lounge image](../iREPS%20TalkToUs_%20Futuristic%20Lounge%20Connection.png) and [movie script v0.3](../talk-to-us-movie-script-v0.3.md). The separate seating/room arrangement in that image takes precedence over the illustrative floor plan. Keep Facebook, Instagram and LinkedIn below **Connect with iREPS** at bottom left; do not introduce a social media wall. Sharp heading, form/voice/social buttons and audio controls remain website elements over the movie, rather than baked-in video controls.
+The public reception remains governed visually by the [primary lounge image](../iREPS%20TalkToUs_%20Futuristic%20Lounge%20Connection.png) and [current movie script](../talk-to-us-movie-script-v0.7.md). The separate seating/room arrangement in that image takes precedence over the illustrative floor plan. Keep Facebook, Instagram and LinkedIn below **Connect with iREPS** at bottom left; do not introduce a social media wall. Sharp heading, form/voice/social buttons and audio controls remain website elements over the movie, rather than baked-in video controls.
 
-This exercise changes rules documentation only. No private UI mockup, recorder design/development, production app/backend code, schema/security rules, notification configuration, analytics activation, movie work or deployment is authorised here. The next deliverable after owner acceptance of v0.7 is the private UI mockup in section 9.
+The 13 December decision changes the lounge entry and the location of the optional voice action. The prior architecture and private UI planning record is preserved below. The current private UI review status is recorded in the [form register](README.md).
 
 ## 2. Identification, status and register conventions
 
@@ -95,11 +95,11 @@ Each registered rule specifies its basis, responsible component, requirement, ex
 
 | Anchor | Owner-confirmed contract shared by all components |
 | --- | --- |
-| BR-01 — Entry and overlays | Open Form and the floating glass Leave Feedback or Request a Discussion invitation open one form. The floating invitation contains no editable fields before opening. Contact is available during the movie; closing does not submit. Controls remain sharp website overlays. |
+| BR-01 — Entry and overlays | The single left-hand glass invitation opens the form from entry. Its top-left corner is higher than its top-right, with upright lettering and a right-pointing arrow. The editable fields and optional voice attachment are inside the form. Closing restores focus to the invitation. |
 | BR-02 — Fields | Apply the field table below to every reason, including feedback. Email is primary contact. No extra mandatory message/phone field is permitted. Exact additional length rules, field identifiers and telephone policy remain open. Format checks do not establish email/number ownership or existence. |
 | BR-03 — Reasons and Other | Exactly the six reasons below. Other reveals Please specify: trimmed nonblank, maximum 200 characters, visible counter. Hide/deactivate for other reasons and omit inactive Other from submitted content. It explains the reason and never replaces the message. |
 | BR-04 — Combinations | Written text and voice are independently optional. All four combinations below are allowed with valid mandatory/conditional fields. Never add an at-least-one-text-or-voice requirement. |
-| BR-05 — Shared voice | One optional voice feature serves the form and main page Send Voice Clip. Maximum 60 seconds. Voice action does not submit. Microphone only on explicit recording action; lounge audio must not interfere. Submitted audio is private and linked to its enquiry. Detailed controls, formats, bytes and upload design await the separate recorder exercise. |
+| BR-05 — Shared voice | One optional voice attachment is available inside the form opened by the glass button. Maximum 60 seconds. Voice action does not submit. Microphone only on explicit recording action; lounge audio must not interfere. Submitted audio is private and linked to its enquiry. Detailed controls, formats, bytes and upload design await the separate recorder exercise. |
 | BR-06 — Draft and receipt | Preserve current-page-visit drafts through close/reopen and sending failure, including Other and attachment. Reload/long-term persistence is not approved. Confirm only after complete backend persistence, including attached audio/linkage. Clear only following confirmed success; offer Return to lounge under the agreed confirmation design. |
 | BR-07 — Company office | Display read-only iREPS Office: **7 Gold Reef Rd, Reef Business Park Suite 6C, Ormonde, Johannesburg, 2091**. Readable wrapping is allowed. This is the company's contact address, not visitor input, visitor validation or enquiry payload content. |
 
@@ -153,7 +153,7 @@ Retain existing names from [movie v0.3](../talk-to-us-movie-script-v0.3.md) and 
 | door_opened_sequence_played | The opening sequence milestone; it is not proof of a unique person. |
 | city_view_sequence_played | The city reveal milestone. |
 | storyline_completed | The introduction/story milestone. |
-| open_form_clicked | Opening interaction; approved non-personal source is primary_button or floating_button. |
+| open_form_clicked | New openings from the glass invitation use floating_button. Previously collected primary_button events retain their historical meaning. |
 | contact_form_started | Form engagement under the eventual approved event contract. |
 | contact_form_closed | Form closed; not a submission. |
 | voice_note_clicked | Voice interaction; not an accepted enquiry. |
@@ -170,9 +170,9 @@ The looping lounge camera must not repeatedly report the one-time entry/story as
 
 - **Basis:** Confirmed.
 - **Responsible component:** Public form.
-- **Requirement:** Both Open Form and the floating Leave Feedback or Request a Discussion invitation open the same form.
+- **Requirement:** The entire left-hand Leave Feedback or Request a Discussion glass button opens one form and draft.
 - **Expected behaviour:** Keep editable fields closed initially; render sharp website controls above the movie. Contact remains available before the introduction ends. Closing only dismisses the panel.
-- **Acceptance criteria:** Open each entry independently: the same form and current draft appear. During the opening movie the form is usable. Closing produces no accepted enquiry or submission-success event.
+- **Acceptance criteria:** Activate any illustrated detail or use the keyboard. The same form and current draft appear. Closing returns focus to the invitation and produces no accepted enquiry or submission-success event.
 - **Dependencies:** BR-01; FORM-008; FORM-013.
 
 ### FORM-002 — Mandatory identity and primary contact
@@ -224,9 +224,9 @@ The looping lounge camera must not repeatedly report the one-time entry/story as
 
 - **Basis:** Confirmed.
 - **Responsible component:** Public form and shared voice entry.
-- **Requirement:** The form and main-page Send Voice Clip action share one attachment experience with a maximum of 60 seconds.
+- **Requirement:** The optional voice control inside the form opens one attachment experience with a maximum of 60 seconds.
 - **Expected behaviour:** Show the optional attachment area and maximum duration. A voice action alone never submits. Ask for microphone permission only on explicit recording action, and prevent lounge music/dialogue interfering with capture. Detailed recorder interactions remain undecided.
-- **Acceptance criteria:** Opening the page/form requests no microphone. Either entry reaches the same draft attachment context; a clip cannot bypass required fields. Duration above 60 seconds is not accepted. No simulated attachment is described as a recording.
+- **Acceptance criteria:** Opening the page/form requests no microphone. The in-form control reaches the current draft attachment; a clip cannot bypass required fields. Duration above 60 seconds is not accepted. No simulated attachment is described as a recording.
 - **Dependencies:** BR-05; CF-004; FORM-008; O-03.
 
 ### FORM-008 — Preserve the current-visit draft
@@ -661,7 +661,7 @@ Every v0.6 section is accounted for below. Rules share section 3 rather than mai
 | v0.6 source section | Preserved meaning | v0.7 responsibility / acceptance coverage |
 | --- | --- | --- |
 | 1 — Purpose/authority | Primary lounge image/movie, bottom-left socials, immutable history, agreed scope. | Sections 1–3, 9, 11; FORM-001, FORM-013, UI-006. |
-| 2 — Opening/address | Two invitations, one overlay form, immediate access, close does not submit; company office only. | BR-01/BR-07; FORM-001, FORM-014. |
+| 2 — Opening/address | Single glass invitation, one overlay form, immediate access, close does not submit; company office only. | BR-01/BR-07; FORM-001, FORM-014. |
 | 3 — Fields | Separate mandatory name/surname/organisation/email/reason; conditional Other; supplied-phone checks; optional message/voice and limits; no invented constraints/ownership proof. | BR-02; FORM-002–FORM-006, FORM-009; CF-002–CF-004. |
 | 4 — Other/combinations | Six reasons, nonblank trimmed Other with counter/200 maximum, inactive omission; all four text/voice combinations. | BR-03/BR-04; FORM-003, FORM-005, FORM-006; CF-002, CF-003. |
 | 5 — Shared voice | Same entry/attachment, explicit microphone action, lounge audio separation, private clip and 60-second maximum; detailed design remains separate. | BR-05; FORM-007; CF-004, CF-016; O-03 and section 9. |
@@ -669,7 +669,7 @@ Every v0.6 section is accounted for below. Rules share section 3 rather than mai
 | 7 — Destination/access | Private Firestore/audio, public create boundary without private reads/changes, verified SMARS audience, stream, canonical design first. | BR-08; CF-001, CF-006, CF-015, CF-016, CF-018; UI-002, UI-007, UI-008. |
 | 8 — Notifications | All three day-one owner channels, newly accepted only, duplicate-safe durable processing, private alerts/links, separate outcomes/attempts/uncertainty, launch proof. | BR-09; CF-008, CF-010–CF-014; UI-003, UI-005. |
 | 9 — Private management/metrics | Five private views; Firestore versus GA4, whole-query totals, SAST, freshness, compatible denominators, workflow evidence, live operational chain. | BR-10; CF-019, CF-020; UI-001–UI-012. |
-| 10 — Analytics/privacy | Distinct interactions/confirmed outcomes, existing vocabulary, no private content or enquiry/file join identifiers; source distinguishes the two opening buttons. | BR-11 and section 3.4; FORM-015, FORM-016; CF-017, CF-020; UI-003, UI-004, UI-012. |
+| 10 — Analytics/privacy | Distinct interactions/confirmed outcomes, existing vocabulary, no private content or enquiry/file join identifiers; opening source identifies the glass invitation. | BR-11 and section 3.4; FORM-015, FORM-016; CF-017, CF-020; UI-003, UI-004, UI-012. |
 | 11 — Open decisions | Recipients/providers/UI/GA4/recorder/roles/schema/workflow/additional validation/privacy still explicit. | Section 8, O-01–O-10; no unresolved choice becomes a production contract. |
 | 12 — Version history | Historical snapshots preserved; current alias matches versioned current rules; source revision registered. | Sections 1–2 and 11; README and v0.7 verification report. |
 
@@ -679,7 +679,7 @@ These are required future checks, **not tests run against unimplemented componen
 
 | Check set | Rules exercised | Measurable evidence required |
 | --- | --- | --- |
-| Public form cases | FORM-001–FORM-016 | Both entries, all mandatory fields, Other off/on/blank/200/201, message absent/2,000/2,001, independent optional phones, all four text/voice combinations, draft/keyboard/mobile, duplicate sending, true/failed/uncertain outcomes, privacy-safe events. |
+| Public form cases | FORM-001–FORM-016 | Glass entry, in-form voice attachment, all mandatory fields, Other off/on/blank/200/201, message absent/2,000/2,001, independent optional phones, all four text/voice combinations, draft/keyboard/mobile, duplicate sending, true/failed/uncertain outcomes, privacy-safe events. |
 | Backend bypass and integrity cases | CF-001–CF-009 | Tampered direct requests, matching boundary validators, 60-second and over-limit real audio, format/size checks once agreed, concurrent/replayed requests, lost response and each partial-failure boundary. One accepted record, correct received facts, private linked clip and no false success. |
 | Notification reliability cases | CF-010–CF-014; UI-005 | One logical notification per approved recipient/channel, all three configured channels, backend continuation after browser close, duplicate triggers, independent failures, safe retries and uncertain provider outcomes with durable history. |
 | Authorisation/privacy/environment cases | CF-015–CF-018; CF-020; UI-007; UI-012 | Approved positive and forbidden direct/client/server/subscription/audio/property/environment cases; no private data or secrets in public assets, inappropriate logs or analytics. |
@@ -689,10 +689,11 @@ These are required future checks, **not tests run against unimplemented componen
 
 | Version | Date | Record |
 | --- | --- | --- |
+| 0.8 | 13 December 2026 | One left-hand glass form entry replaces the two contact pills. Voice attachment remains available inside the form. |
 | 0.7 | 12 December 2026 | Formalises FORM/CLOUD FUNCTION/UI responsibilities, shared business requirements, document-scoped stable rule IDs, measurable acceptance criteria, canonical dependency/conflict register and the owner-directed next private UI mockup. No production implementation or new workflow approved. |
 | 0.6 | 12 December 2026 | Completed business requirements/public design v0.2 baseline; immutable snapshot and SHA-256 above. |
 | 0.5–0.1 | 11–12 December 2026 | Historical snapshots, original source revisions and prior decisions remain in the README register and versioned files, unchanged. |
 
-Record current equivalence and SHA-256 checks for every preserved rule/design/prototype/screenshot/report in the new [v0.7 verification report](talk-to-us-form-verification-v0.7.md). Existing reports stay unchanged. SHA-256 binds file contents; it is not an authenticated digital signature.
+The [form register](README.md#integrity) records the current equivalence and historical verification. See the [v0.7 verification report](talk-to-us-form-verification-v0.7.md) for the previous baseline.
 
-**Review position:** v0.7 is ready for owner review. The private mockup and all implementation remain unstarted.
+**Review position:** The lounge entry is owner-approved. The architecture review and implementation decisions outside this change retain their recorded status.
