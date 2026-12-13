@@ -2,8 +2,10 @@
 
 ## Movie script
 
-- **Current draft:** [Movie Script v0.3](talk-to-us-movie-script-v0.3.md).
-- **Preserved previous versions:** [Movie Script v0.2](talk-to-us-movie-script-v0.2.md) and [Movie Script v0.1](talk-to-us-movie-script-v0.1.md), unchanged.
+- **Current script:** [Movie Script v0.4, including the Scene 06 overlay and controls](talk-to-us-movie-script-v0.4.md).
+- **Preserved previous versions:** [Movie Script v0.3](talk-to-us-movie-script-v0.3.md), [Movie Script v0.2](talk-to-us-movie-script-v0.2.md) and [Movie Script v0.1](talk-to-us-movie-script-v0.1.md), unchanged.
+
+Version 0.4 records the owner’s [exact left-overlay artwork](references/talk-to-us-overlay-v0.1.png), the [floating glass invitation](references/talk-to-us-floating-invitation-v0.1.png) and the [four click actions in the canonical rules](https://github.com/fikilek/ireps-rules/blob/1de990a36c336ddd8a18234bb057be19b8c693ae/ui-rules/talk-to-us-lounge-overlay-v0.1.md#what-happens-when-a-visitor-clicks). The opening choreography and dialogue carry forward from v0.3.
 
 Version 0.3 incorporates the owner's visual-reference and interaction corrections. The host and visitor use separate seats matching the primary lounge image. The opening story and dialogue remain as in v0.2.
 
@@ -47,7 +49,7 @@ Plan, script, form and UI versions remain independent. All prior versioned asset
 - **Brand wall:** the existing official iREPS space-logo video plays continuously in the feature-wall logo position shown in the primary image.
 - **Video and interface:** the automatic slow room orbit provides the cinematic background; sharp website overlays provide form, voice, social and audio interactions.
 
-The current script remains a draft for owner review. Production timings and assets remain subject to review; this documentation update does not authorise movie production, application implementation or deployment.
+The exact website overlay is owner-approved. Individual movie takes remain subject to production review. Production timings and assets remain subject to review; this documentation update does not authorise movie production, application implementation or deployment.
 
 ## Form rules and public form design
 
