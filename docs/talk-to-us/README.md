@@ -2,12 +2,18 @@
 
 ## Movie script
 
-- **Current script:** [Movie Script v0.5, including the confirmed Scene 06 button layout](talk-to-us-movie-script-v0.5.md).
-- **Preserved previous versions:** [Movie Script v0.4](talk-to-us-movie-script-v0.4.md), [Movie Script v0.3](talk-to-us-movie-script-v0.3.md), [Movie Script v0.2](talk-to-us-movie-script-v0.2.md) and [Movie Script v0.1](talk-to-us-movie-script-v0.1.md), unchanged.
+- **Current script:** [Movie Script v0.6, including the complete Scene 06 feedback button](talk-to-us-movie-script-v0.6.md).
+- **Preserved previous versions:** [Movie Script v0.5](talk-to-us-movie-script-v0.5.md), [Movie Script v0.4](talk-to-us-movie-script-v0.4.md), [Movie Script v0.3](talk-to-us-movie-script-v0.3.md), [Movie Script v0.2](talk-to-us-movie-script-v0.2.md) and [Movie Script v0.1](talk-to-us-movie-script-v0.1.md), unchanged.
 
-Version 0.5 removes the two audio pills and their divider from the left overlay. Open Form and Send Voice Clip stay together below the introduction. The [standard circular iREPS sound button](references/talk-to-us-movie-sound-v0.4.png) controls the complete soundtrack from the bottom right, level with the social links. See the [versioned overlay rules](https://github.com/fikilek/ireps-rules/blob/6bfcc800e4c73ed6564566197549dc14ccbe85af/ui-rules/talk-to-us-lounge-overlay-v0.5.md#owner-confirmed-button-placement).
+Version 0.6 preserves the full pictured feedback-button face as a single action. Facebook, Instagram and LinkedIn stay visible and inactive until their official destinations are supplied. The current layout removes the two audio pills and their divider from the left overlay. Open Form and Send Voice Clip stay together below the introduction. The [standard circular iREPS sound button](references/talk-to-us-movie-sound-v0.4.png) controls the complete soundtrack from the bottom right, level with the social links. See the [versioned overlay rules](https://github.com/fikilek/ireps-rules/blob/2b52317de7cf172ec4c3421d484a732fb89dbda1/ui-rules/talk-to-us-lounge-overlay-v0.7.md#owner-confirmed-button-placement).
 
 Version 0.3 incorporates the owner's visual-reference and interaction corrections. The host and visitor use separate seats matching the primary lounge image. The opening story and dialogue remain as in v0.2.
+
+## Hosted Scene 06 review
+
+Build the marketing preview with `npm run build -- --mode lounge-review`. In this build the hero door opens the 40-second film at `/talk-to-us`. Use `/talk-to-us#scene-06` to review the seated exchange from 00:36. The opening plays once. The later continuous orbit has its own production scene.
+
+The two form buttons share the approved v0.2 design preview and its current-visit draft. Send Voice Clip opens its attachment area. The form identifies simulated outcomes explicitly. The regular website build retains the interim contact page.
 
 ## Movie implementation plan
 

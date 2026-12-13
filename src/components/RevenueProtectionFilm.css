@@ -189,7 +189,8 @@
   outline-offset: 2px;
 }
 
-.revenue-film .revenue-film__sound {
+.revenue-film .revenue-film__sound,
+.talk-lounge .revenue-film__sound {
   position: relative;
   display: inline-flex;
   align-items: center;

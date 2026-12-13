@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
-import FilmSoundBars from "./FilmSoundBars";
+import FilmSoundButton from "./FilmSoundButton";
 import "./RevenueProtectionFilm.css";
 
 const filmUrl = import.meta.env.VITE_REVENUE_PROTECTION_VIDEO_URL
@@ -235,23 +235,8 @@ function FilmPlayback({ videoRef, onReady, onRetry }) {
             />
           </button>
           <FilmVolumeControl volume={volume} onVolumeChange={changeVolume} />
-          <button
-            type="button"
-            className="revenue-film__sound"
-            aria-label={muted ? "Turn sound on" : "Mute"}
-            title={muted ? "Turn sound on" : "Mute"}
-            data-muted={muted}
-            data-prompt={muted && !soundChosen}
-            onClick={toggleSound}
-          >
-            {muted && !soundChosen && (
-              <span className="revenue-film__sound-label" aria-hidden="true">Turn sound on</span>
-            )}
-            <span className="revenue-film__sound-face" aria-hidden="true">
-              <span className="revenue-film__control-orbit" />
-              <FilmSoundBars videoRef={videoRef} active={!muted && !paused} />
-            </span>
-          </button>
+          <FilmSoundButton videoRef={videoRef} muted={muted} paused={paused}
+            prompt={muted && !soundChosen} onToggle={toggleSound} />
         </div>
       )}
     </>

@@ -1,17 +1,17 @@
 import { useEffect, useRef } from "react";
-import audioLevels from "../data/revenueProtectionAudioLevels.json";
+import revenueSoundLevels from "../data/revenueProtectionAudioLevels.json";
 
 const bandCount = 4;
-const levels = audioLevels.frames.join("");
-const lastFrame = levels.length / bandCount - 1;
 
-export default function FilmSoundBars({ videoRef, active }) {
+export default function FilmSoundBars({ videoRef, active, audioLevels = revenueSoundLevels }) {
   const barsRef = useRef(null);
 
   useEffect(() => {
     if (!active) return;
 
     const video = videoRef.current;
+    const levels = audioLevels.frames.join("");
+    const lastFrame = levels.length / bandCount - 1;
     const bars = Array.from(barsRef.current.children);
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frameId;
@@ -57,7 +57,7 @@ export default function FilmSoundBars({ videoRef, active }) {
       stopDrawing();
       motionPreference.removeEventListener("change", applyMotionPreference);
     };
-  }, [active, videoRef]);
+  }, [active, videoRef, audioLevels]);
 
   return (
     <span ref={barsRef} className="revenue-film__sound-bars">

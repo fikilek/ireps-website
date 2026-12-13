@@ -2,7 +2,11 @@ import { lazy, Suspense } from "react";
 import App from "./App";
 
 const TemporaryHeroDesign = lazy(() => import("./hero-design/TemporaryHeroDesign"));
-const TalkToUs = lazy(() => import("./pages/TalkToUs"));
+// The hosted marketing review can show the in-production lounge while the
+// regular release continues to serve the approved interim contact page.
+const TalkToUs = import.meta.env.MODE === "lounge-review"
+  ? lazy(() => import("./pages/lounge/TalkToUsLounge"))
+  : lazy(() => import("./pages/TalkToUs"));
 
 export default function WebsiteRoutes() {
   const path = window.location.pathname.replace(/\/+$/, "");
