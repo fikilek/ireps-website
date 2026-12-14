@@ -298,17 +298,22 @@
   z-index: 1;
   bottom: max(1rem, env(safe-area-inset-bottom));
   left: max(1rem, env(safe-area-inset-left));
+}
+
+.revenue-film .revenue-film__website-entry,
+.lounge-footer .revenue-film__website-entry {
   display: grid;
   place-items: center;
   width: 48px;
   height: 48px;
   padding: 0;
-  border-color: #78999f;
+  border: 1px solid #78999f;
   border-radius: 50%;
   background: #101b25;
 }
 
-.revenue-film .revenue-film__website-entry:hover {
+.revenue-film .revenue-film__website-entry:hover,
+.lounge-footer .revenue-film__website-entry:hover {
   border-color: #65ddd7;
   background: #173541;
 }

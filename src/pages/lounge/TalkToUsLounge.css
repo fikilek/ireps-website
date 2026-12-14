@@ -215,6 +215,17 @@
   pointer-events: none;
 }
 .lounge-footer button { pointer-events: auto; }
+.lounge-footer .revenue-film__website-entry {
+  position: relative;
+  grid-column: 1;
+  justify-self: start;
+  pointer-events: auto;
+}
+
+.lounge-footer .revenue-film__website-entry:focus-visible {
+  outline: 2px solid #9af9d5;
+  outline-offset: 3px;
+}
 .lounge-social {
   display: flex;
   width: max-content;

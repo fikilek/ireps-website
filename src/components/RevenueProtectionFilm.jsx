@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import FilmControls from "./FilmControls";
+import WebsiteDoor from "./WebsiteDoor";
 import useFilmSound from "./useFilmSound";
 import "./RevenueProtectionFilm.css";
 
@@ -127,21 +128,10 @@ export default function RevenueProtectionFilm({ onReady, onEnter }) {
   return (
     <main className="revenue-film" aria-label="Revenue Protection">
       <img className="revenue-film__brand" src="/images/01_triangle_black.png" alt="iREPS" />
-      <button
-        type="button"
-        className="revenue-film__website-entry"
-        aria-label="Enter iREPS website"
-        onClick={() => {
-          videoRef.current?.pause();
-          onEnter();
-        }}
-      >
-        <span className="revenue-film__control-orbit" aria-hidden="true" />
-        <span className="revenue-film__doorway" aria-hidden="true">
-          <img src="/images/01_triangle_black.png" alt="" />
-          <span className="revenue-film__door-leaf" />
-        </span>
-      </button>
+      <WebsiteDoor label="Enter iREPS website" onClick={() => {
+        videoRef.current?.pause();
+        onEnter();
+      }} />
       <FilmPlayback
         key={attempt}
         videoRef={videoRef}

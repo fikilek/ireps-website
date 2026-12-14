@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import FilmControls from "../../components/FilmControls";
+import WebsiteDoor from "../../components/WebsiteDoor";
 import useFilmSound from "../../components/useFilmSound";
 import LoungeFormPreview from "./LoungeFormPreview";
 import { recordTalkToUsEntry } from "../../talkToUsEntryAnalytics";
@@ -185,6 +186,7 @@ export default function TalkToUsLounge() {
       {failed && <p className="lounge-media-error" role="status">The lounge movie could not load.</p>}
 
       <div className="lounge-footer">
+        <WebsiteDoor href="/hero-design" label="Back to website" />
         <button type="button" className="lounge-captions" aria-label="Captions" title="Captions"
           aria-pressed={showCaptions} onClick={() => setShowCaptions(value => !value)}>CC</button>
         <FilmControls videoRef={film} paused={!playing} onTogglePlayback={togglePlayback}
