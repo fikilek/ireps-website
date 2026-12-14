@@ -15,6 +15,7 @@ const devEndpoint = import.meta.env.MODE === "lounge-review"
   ? import.meta.env.VITE_TALK_TO_US_DEV_SUBMIT_URL
   : undefined;
 const devForm = embeddedForm
+  .replace("connect-src 'none';", "connect-src 'none'; media-src blob:;")
   .replace("Preview confirmation", "Enquiry received")
   .replace("<p>This simulates successful enquiry storage. No message or voice clip has been sent or saved.</p>", "")
   .replace("Please check the highlighted fields. This preview has not sent anything.", "Please check the highlighted fields.")
