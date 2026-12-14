@@ -3,7 +3,7 @@ import FilmControls from "../../components/FilmControls";
 import WebsiteDoor from "../../components/WebsiteDoor";
 import useFilmSound from "../../components/useFilmSound";
 import LoungeFormPreview from "./LoungeFormPreview";
-import { recordTalkToUsEntry } from "../../talkToUsEntryAnalytics";
+import { recordTalkToUsPage } from "../../websiteAnalytics";
 import movie from "../../assets/talk-to-us/opening.mp4";
 import captions from "../../assets/talk-to-us/opening.en.vtt?url";
 import entryPoster from "../../assets/talk-to-us/entry.webp";
@@ -35,7 +35,7 @@ const socialPlatforms = [
 const motionQuery = "(prefers-reduced-motion: reduce)";
 
 export default function TalkToUsLounge() {
-  useEffect(recordTalkToUsEntry, []);
+  useEffect(recordTalkToUsPage, []);
 
   const film = useRef(null);
   const opener = useRef(null);

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import FilmControls from "./FilmControls";
 import WebsiteDoor from "./WebsiteDoor";
+import { recordWebsitePage } from "../websiteAnalytics";
 import useFilmSound from "./useFilmSound";
 import "./RevenueProtectionFilm.css";
 
@@ -121,9 +122,13 @@ function FilmPlayback({ videoRef, onReady, onRetry }) {
   );
 }
 
-export default function RevenueProtectionFilm({ onReady, onEnter }) {
+export default function RevenueProtectionFilm({ active, onReady, onEnter }) {
   const videoRef = useRef(null);
   const [attempt, setAttempt] = useState(0);
+
+  useEffect(() => {
+    if (active) recordWebsitePage("/revenue-protection");
+  }, [active]);
 
   return (
     <main className="revenue-film" aria-label="Revenue Protection">

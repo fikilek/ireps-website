@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { talkToUsDoorHref } from "../talkToUsEntryAnalytics";
+import { talkToUsDoorHref } from "../websiteAnalytics";
 
 export default function TalkToUsDoor({ reducedMotion }) {
   const videoRef = useRef(null);

@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import LandingExperience from "./components/LandingExperience";
+import { recordWebsitePage } from "./websiteAnalytics";
 import RevenueProtectionFilm from "./components/RevenueProtectionFilm";
 import WebsiteEntryPreview from "./components/WebsiteEntryPreview";
 import "./CinematicEntry.css";
@@ -8,6 +9,10 @@ const TemporaryHeroDesign = lazy(() => import("./hero-design/TemporaryHeroDesign
 
 function App() {
   const [stage, setStage] = useState("opening");
+
+  useEffect(() => {
+    if (stage === "opening") recordWebsitePage("/");
+  }, [stage]);
 
   const revealFilm = useCallback(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -40,7 +45,7 @@ function App() {
     <>
       {stage !== "opening" && (
         <div inert={stage === "preparing-film"}>
-          <RevenueProtectionFilm onReady={revealFilm} onEnter={() => setStage("website")} />
+          <RevenueProtectionFilm active={stage === "film"} onReady={revealFilm} onEnter={() => setStage("website")} />
         </div>
       )}
       {stage !== "film" && (
