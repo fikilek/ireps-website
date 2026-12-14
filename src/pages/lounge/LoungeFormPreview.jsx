@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import approvedForm from "../../../docs/talk-to-us/talk-to-us-form/talk-to-us-form-preview-v0.2.html?raw";
 import { bindDevEnquiry } from "./bindDevEnquiry";
 import { recordTalkToUsFormOpen } from "../../websiteAnalytics";
+import { activeTalkToUsTarget, talkToUsEndpoint } from "../../talkToUsTarget";
 
 // Keep the approved, local-only form and its draft in one document. Only its
 // stand-alone demo backdrop and launch buttons are unnecessary inside the film.
@@ -12,15 +13,13 @@ html, body { background: transparent; }
 .scene, .stage { display: none; }
 </style></head>`);
 
-const devEndpoint = import.meta.env.MODE === "lounge-review"
-  ? import.meta.env.VITE_TALK_TO_US_DEV_SUBMIT_URL
-  : undefined;
 const devForm = embeddedForm
   .replace("connect-src 'none';", "connect-src 'none'; media-src blob:;")
   .replace("Preview confirmation", "Enquiry received")
   .replace("<p>This simulates successful enquiry storage. No message or voice clip has been sent or saved.</p>", "")
   .replace("Please check the highlighted fields. This preview has not sent anything.", "Please check the highlighted fields.")
-  .replace("FORM DESIGN v0.2 · No information is sent or saved.", "DEV · Use sample information")
+  .replace('<p class="preview-label">FORM DESIGN v0.2 · No information is sent or saved.</p>',
+    activeTalkToUsTarget === "LIVE" ? "" : `<p class="preview-label">${activeTalkToUsTarget} · Use sample information</p>`)
   .replace("</style>", "#preview-controls { display: none; } audio { width: 100%; } </style>");
 
 export default function LoungeFormPreview({ open, onClose }) {
@@ -37,8 +36,8 @@ export default function LoungeFormPreview({ open, onClose }) {
   }, [ready, onClose]);
 
   useEffect(() => {
-    if (!ready || !devEndpoint) return;
-    return bindDevEnquiry(frame.current.contentDocument, devEndpoint);
+    if (!ready || !talkToUsEndpoint) return;
+    return bindDevEnquiry(frame.current.contentDocument, talkToUsEndpoint);
   }, [ready]);
 
   useEffect(() => {
@@ -66,7 +65,7 @@ export default function LoungeFormPreview({ open, onClose }) {
   return (
     <dialog ref={shell} className="lounge-form-shell" aria-label="Talk to us"
       onCancel={event => { event.preventDefault(); onClose(); }}>
-      <iframe ref={frame} title="Talk to Us enquiry form" srcDoc={devEndpoint ? devForm : embeddedForm}
+      <iframe ref={frame} title="Talk to Us enquiry form" srcDoc={talkToUsEndpoint ? devForm : embeddedForm}
         onLoad={() => setReady(true)} />
     </dialog>
   );

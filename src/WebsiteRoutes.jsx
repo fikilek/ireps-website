@@ -1,10 +1,11 @@
 import { lazy, Suspense } from "react";
 import App from "./App";
+import { useTalkToUsLounge } from "./talkToUsTarget";
 
 const TemporaryHeroDesign = lazy(() => import("./hero-design/TemporaryHeroDesign"));
 // The hosted marketing review can show the in-production lounge while the
 // regular release continues to serve the approved interim contact page.
-const TalkToUs = import.meta.env.MODE === "lounge-review"
+const TalkToUs = useTalkToUsLounge
   ? lazy(() => import("./pages/lounge/TalkToUsLounge"))
   : lazy(() => import("./pages/TalkToUs"));
 
