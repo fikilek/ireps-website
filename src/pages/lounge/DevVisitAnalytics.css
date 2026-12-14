@@ -1,0 +1,46 @@
+.lounge-dev-analytics {
+  position: absolute;
+  z-index: 3;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  display: grid;
+  justify-items: end;
+  gap: 8px;
+  max-width: min(270px, calc(100% - 24px));
+  font-size: 13px;
+}
+
+.lounge-dev-analytics button,
+.lounge-dev-analytics section {
+  background: #102b38;
+  border: 1px solid #4b7683;
+  color: #f3fafb;
+}
+
+.lounge-dev-analytics button {
+  padding: 7px 11px;
+  border-radius: 20px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.lounge-dev-analytics button:focus-visible {
+  outline: 2px solid #9aebd9;
+  outline-offset: 2px;
+}
+
+.lounge-dev-analytics section {
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.lounge-dev-analytics p {
+  margin: 0 0 10px;
+}
+
+.lounge-dev-analytics-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+

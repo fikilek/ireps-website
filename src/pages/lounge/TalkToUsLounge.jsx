@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import FilmControls from "../../components/FilmControls";
 import useFilmSound from "../../components/useFilmSound";
 import LoungeFormPreview from "./LoungeFormPreview";
+import DevVisitAnalytics from "./DevVisitAnalytics";
 import movie from "../../assets/talk-to-us/opening.mp4";
 import captions from "../../assets/talk-to-us/opening.en.vtt?url";
 import entryPoster from "../../assets/talk-to-us/entry.webp";
@@ -187,6 +188,7 @@ export default function TalkToUsLounge() {
         <FilmControls videoRef={film} paused={!playing} onTogglePlayback={togglePlayback}
           sound={sound} audioLevels={soundLevels} disabled={failed} promptWhenMuted={showEntryCue} />
       </div>
+      <DevVisitAnalytics />
       {formMounted && <LoungeFormPreview open={formOpen} onClose={closeForm} />}
     </main>
   );
