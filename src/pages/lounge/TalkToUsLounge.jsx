@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import FilmControls from "../../components/FilmControls";
 import useFilmSound from "../../components/useFilmSound";
 import LoungeFormPreview from "./LoungeFormPreview";
-import DevVisitAnalytics from "./DevVisitAnalytics";
+import { recordTalkToUsEntry } from "../../talkToUsEntryAnalytics";
 import movie from "../../assets/talk-to-us/opening.mp4";
 import captions from "../../assets/talk-to-us/opening.en.vtt?url";
 import entryPoster from "../../assets/talk-to-us/entry.webp";
@@ -34,6 +34,8 @@ const socialPlatforms = [
 const motionQuery = "(prefers-reduced-motion: reduce)";
 
 export default function TalkToUsLounge() {
+  useEffect(recordTalkToUsEntry, []);
+
   const film = useRef(null);
   const opener = useRef(null);
   const activeForm = useRef(false);
@@ -188,7 +190,6 @@ export default function TalkToUsLounge() {
         <FilmControls videoRef={film} paused={!playing} onTogglePlayback={togglePlayback}
           sound={sound} audioLevels={soundLevels} disabled={failed} promptWhenMuted={showEntryCue} />
       </div>
-      <DevVisitAnalytics />
       {formMounted && <LoungeFormPreview open={formOpen} onClose={closeForm} />}
     </main>
   );
