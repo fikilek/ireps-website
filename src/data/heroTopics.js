@@ -33,6 +33,14 @@ const chapters = [
         alt: "Five roles in municipal revenue operations: Super User (SPU) for system control, Admin (ADM) for administration, Manager (MNG) for service-provider operations, Supervisor (SPV) for field oversight, and Fieldworker (FWR) for assigned work and evidence capture.",
       },
     }],
+    ["iREPS User Training", "record", {
+      infographic: {
+        src: "/images/infographics/ireps-user-training.png",
+        width: 1055,
+        height: 1491,
+        alt: "iREPS Web training guides office teams through finding the right premises and meter, managing work orders and reviewing evidence. iREPS Mobile training guides fieldworkers through checking the site and meter, recording findings and attaching evidence. An inspection example shows how training keeps field records traceable to the correct ERF, premises, meter and work order.",
+      },
+    }],
   ]],
   ["Geographical and Asset Intelligence", [
     ["Geographical Intelligence", "map", {

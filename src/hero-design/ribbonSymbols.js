@@ -1,5 +1,8 @@
 // Topic-specific line symbols drawn on the same 24 × 24 grid.
 export const ribbonSymbols = {
+  // Understanding iREPS
+  "ireps-user-training": "M2 9l10-5 10 5-10 5z M6 11v5c3 3 9 3 12 0v-5 M21 10v6",
+
   // Geographical and Asset Intelligence
   "understanding-erfs": "M3 5h18v14H3z M9 5v14 M15 5v14 M3 11h12 M15 14h6",
   "understanding-geofences": "M3 8l5-5 12 2 1 12-7 4-11-4z M15 10a3 3 0 1 0-6 0c0 2 3 5 3 5s3-3 3-5z M12 10h.01",
