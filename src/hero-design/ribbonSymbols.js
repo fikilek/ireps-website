@@ -2,6 +2,7 @@
 export const ribbonSymbols = {
   // Understanding iREPS
   "ireps-user-training": "M2 9l10-5 10 5-10 5z M6 11v5c3 3 9 3 12 0v-5 M21 10v6",
+  "ireps-change-management": "M3 19h4v-4h5v-4h5V7h4 M17 3h4v4 M21 3l-4 4 M15 18l2 2 4-4",
 
   // Geographical and Asset Intelligence
   "understanding-erfs": "M3 5h18v14H3z M9 5v14 M15 5v14 M3 11h12 M15 14h6",
