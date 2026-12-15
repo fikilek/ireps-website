@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import RevenueProtectionFilm from "../components/RevenueProtectionFilm";
 import TalkToUsDoor from "./TalkToUsDoor";
 import TopicRibbon from "./TopicRibbon";
-import { recordWebsitePage } from "../websiteAnalytics";
 import "./TemporaryHeroDesign.css";
 
 const motionQuery = "(prefers-reduced-motion: reduce)";
@@ -53,10 +52,6 @@ export default function TemporaryHeroDesign({ focusOnMount = false }) {
   const heroRef = useRef(null);
 
   useEffect(() => {
-    if (view === "hero") recordWebsitePage("/hero-design");
-  }, [view]);
-
-  useEffect(() => {
     if (focusOnMount) heroRef.current?.focus();
   }, [focusOnMount]);
 
@@ -86,7 +81,7 @@ export default function TemporaryHeroDesign({ focusOnMount = false }) {
     <>
       {view !== "hero" && (
         <div inert={view === "preparing-film"}>
-          <RevenueProtectionFilm active={view === "film"} onReady={revealFilm} onEnter={returnToDesign} />
+          <RevenueProtectionFilm onReady={revealFilm} onEnter={returnToDesign} />
         </div>
       )}
       {view !== "film" && (

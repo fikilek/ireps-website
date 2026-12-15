@@ -1,12 +1,9 @@
 import { useEffect } from "react";
 import "./TalkToUs.css";
-import { recordTalkToUsPage } from "../websiteAnalytics";
 
 const email = "sales@ireps.co.za";
 
 export default function TalkToUs() {
-  useEffect(recordTalkToUsPage, []);
-
   useEffect(() => {
     const previousTitle = document.title;
     document.title = "Talk to Us | iREPS";

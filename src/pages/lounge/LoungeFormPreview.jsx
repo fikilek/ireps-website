@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import approvedForm from "../../../docs/talk-to-us/talk-to-us-form/talk-to-us-form-preview-v0.2.html?raw";
 import { bindDevEnquiry } from "./bindDevEnquiry";
-import { recordTalkToUsFormOpen } from "../../websiteAnalytics";
 import { activeTalkToUsTarget, talkToUsEndpoint } from "../../talkToUsTarget";
 
 // Keep the approved, local-only form and its draft in one document. Only its
@@ -25,7 +24,6 @@ const devForm = embeddedForm
 export default function LoungeFormPreview({ open, onClose }) {
   const shell = useRef(null);
   const frame = useRef(null);
-  const trackedOpen = useRef(false);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -43,7 +41,6 @@ export default function LoungeFormPreview({ open, onClose }) {
   useEffect(() => {
     const container = shell.current;
     if (!open) {
-      trackedOpen.current = false;
       if (container.open) container.close();
       return;
     }
@@ -53,12 +50,7 @@ export default function LoungeFormPreview({ open, onClose }) {
     const doc = frame.current.contentDocument;
     const panel = doc.getElementById("panel");
     if (!panel.open) doc.getElementById("open-primary").click();
-    const isForm = doc.getElementById("done").hidden;
-    if (panel.open && isForm && !trackedOpen.current) {
-      trackedOpen.current = true;
-      recordTalkToUsFormOpen();
-    }
-    const first = isForm ? "reason" : "return";
+    const first = doc.getElementById("done").hidden ? "reason" : "return";
     doc.getElementById(first).focus();
   }, [ready, open]);
 

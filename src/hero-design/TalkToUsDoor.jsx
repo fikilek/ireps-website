@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { talkToUsDoorHref } from "../websiteAnalytics";
 
 export default function TalkToUsDoor({ reducedMotion }) {
   const videoRef = useRef(null);
@@ -31,7 +30,7 @@ export default function TalkToUsDoor({ reducedMotion }) {
   }
 
   return (
-    <a className="temporary-hero__door" href={talkToUsDoorHref} aria-label="Talk to Us" onClick={enterDoor}>
+    <a className="temporary-hero__door" href="/talk-to-us" aria-label="Talk to Us" onClick={enterDoor}>
       {showMovie ? (
         <video ref={videoRef} aria-hidden="true" tabIndex={-1} muted loop playsInline
           preload="auto" disablePictureInPicture disableRemotePlayback onError={() => setFailed(true)}>

@@ -1,6 +1,5 @@
 import { createVoiceRecorder } from "./createVoiceRecorder";
 import { getDevAppCheckHeader } from "./devAppCheck";
-import { recordTalkToUsFormSubmit } from "../../websiteAnalytics";
 
 const FIELD_MAP = {
   reason: "reasonCode", otherDescription: "otherReason", givenName: "name",
@@ -101,7 +100,6 @@ export function bindDevEnquiry(doc, endpoint) {
       if (!response.ok || typeof receipt.enquiryId !== "string" || !receipt.enquiryId) {
         throw new Error("Submission was not confirmed");
       }
-      recordTalkToUsFormSubmit();
       retry = undefined;
       form.reset();
       realm.syncOther();
