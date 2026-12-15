@@ -33,22 +33,6 @@ const chapters = [
         alt: "Five roles in municipal revenue operations: Super User (SPU) for system control, Admin (ADM) for administration, Manager (MNG) for service-provider operations, Supervisor (SPV) for field oversight, and Fieldworker (FWR) for assigned work and evidence capture.",
       },
     }],
-    ["iREPS User Training", "record", {
-      infographic: {
-        src: "/images/infographics/ireps-user-training.png",
-        width: 1055,
-        height: 1491,
-        alt: "iREPS Web training guides office teams through finding the right premises and meter, managing work orders and reviewing evidence. iREPS Mobile training guides fieldworkers through checking the site and meter, recording findings and attaching evidence. An inspection example shows how training keeps field records traceable to the correct ERF, premises, meter and work order.",
-      },
-    }],
-    ["iREPS Change Management", "record", {
-      infographic: {
-        src: "/images/infographics/ireps-change-management.png",
-        width: 1055,
-        height: 1491,
-        alt: "iREPS Academy shows four rollout steps: prepare with managers and staff, train office and field teams by role, coach users through go-live, and check records and evidence as operations stabilise. A meter inspection example shows how supervisors help office staff match findings and photos to the correct work order, premises and meter.",
-      },
-    }],
   ]],
   ["Geographical and Asset Intelligence", [
     ["Geographical Intelligence", "map", {
@@ -144,6 +128,24 @@ const chapters = [
     ["Water Distribution", "water"],
     ["iREPS Pay", "payment", { status: "Planned" }],
     ["iREPS Academy", "record"],
+  ]],
+  ["iREPS Academy", [
+    ["iREPS User Training", "record", {
+      infographic: {
+        src: "/images/infographics/ireps-user-training.png",
+        width: 1055,
+        height: 1491,
+        alt: "iREPS Web training guides office teams through finding the right premises and meter, managing work orders and reviewing evidence. iREPS Mobile training guides fieldworkers through checking the site and meter, recording findings and attaching evidence. An inspection example shows how training keeps field records traceable to the correct ERF, premises, meter and work order.",
+      },
+    }],
+    ["iREPS Change Management", "record", {
+      infographic: {
+        src: "/images/infographics/ireps-change-management.png",
+        width: 1055,
+        height: 1491,
+        alt: "iREPS Academy shows four rollout steps: prepare with managers and staff, train office and field teams by role, coach users through go-live, and check records and evidence as operations stabilise. A meter inspection example shows how supervisors help office staff match findings and photos to the correct work order, premises and meter.",
+      },
+    }],
   ]],
 ];
 

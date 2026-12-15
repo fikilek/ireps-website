@@ -75,6 +75,8 @@ The [standalone temporary hero preview](http://127.0.0.1:5198/hero-design) gives
 
 The 60 cards use the original symbols and follow the seven approved chapters. The owner will develop fresh, detailed infographics in the Academy library at `C:\dev\ireps-academy\12-quick-reference-cards\ribbon-cards`. The next refinement will open approved infographics in a pop-up when visitors select a card. The owner is aiming for at least 15 approved infographics for launch. Review the refined temporary hero with the owner before connecting it to the main visitor journey.
 
+Ribbon cards follow the top-level chapter folders in the Academy ribbon library. The `08 - Academy` folder appears as the eighth chapter, **iREPS Academy**. It lists **iREPS User Training** followed by **iREPS Change Management**. Infographics in the `training` subfolder use the parent chapter label.
+
 ### Publication checkpoint
 
 The Phase 1 candidate at the main entry integrates the opening animation, Revenue Protection film and temporary hero. The film's door opens the approved ribbon, which contains 60 topics and six approved infographic pop-ups. The hero's **ireps-app** link opens `https://app.ireps.co.za/`. The public build uses the `ireps-website` Firebase Hosting project. The owner may continue adding approved art progressively.
