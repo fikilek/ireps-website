@@ -101,7 +101,14 @@ const chapters = [
     ["Credit Control", "payment"],
     ["Revenue Protection", "shield"],
     ["Revenue Enhancement", "chart"],
-    ["Data Cleansing", "record"],
+    ["Data Cleansing", "record", {
+      infographic: {
+        src: "/images/infographics/data-cleansing.png",
+        width: 1054,
+        height: 1492,
+        alt: "How iREPS cleanses municipal data through structured field collection, linked premises and accounts, separate owner and occupant records, meter reconciliation and supporting evidence. The workflow runs from identifying the premises through validation and Account Registry review to support data integrity and billing accuracy.",
+      },
+    }],
     ["Fieldwork Management", "people"],
     ["Workorder Allocation", "record"],
     ["Quality Assurance", "shield"],
