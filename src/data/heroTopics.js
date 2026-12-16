@@ -16,7 +16,14 @@ const chapters = [
         alt: "Before iREPS, scattered records, manual coordination and inconsistent evidence make municipal fieldwork harder to track. With iREPS, teams can map assets and premises, assign workorders, coordinate fieldwork and capture photographic evidence to support accountability and revenue recovery for water and electricity.",
       },
     }],
-    ["The iREPS Ecosystem", "network"],
+    ["The iREPS Ecosystem", "network", {
+      infographic: {
+        src: "/images/infographics/ireps-ecosystem.png",
+        width: 1055,
+        height: 1491,
+        alt: "The iREPS Ecosystem connects academic institutions, qualifications and training providers with the iREPS Academy and digital platform. Field and office technologies and municipal operations provide feedback that informs knowledge development and supports water and electricity revenue protection, accountability and service delivery.",
+      },
+    }],
     ["iREPS Governance", "shield", {
       infographic: {
         src: "/images/infographics/ireps-governance.png",
