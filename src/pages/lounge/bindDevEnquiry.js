@@ -1,10 +1,12 @@
 import { createVoiceRecorder } from "./createVoiceRecorder";
 import { getDevAppCheckHeader } from "./devAppCheck";
+import { bindReferralSourceField } from "./referralSourceField";
 
 const FIELD_MAP = {
   reason: "reasonCode", otherDescription: "otherReason", givenName: "name",
   surname: "surname", organisation: "organisation", email: "email",
   voiceCallNumber: "voiceCallNumber", whatsAppNumber: "whatsAppNumber", message: "message",
+  referralSource: "referralSource", referralSourceDetails: "referralSourceDetails",
 };
 
 export function bindDevEnquiry(doc, endpoint) {
@@ -62,6 +64,7 @@ export function bindDevEnquiry(doc, endpoint) {
   function listen(element, event, handler) {
     element.addEventListener(event, handler, { capture: true, signal: listeners.signal });
   }
+  const validateReferralSource = bindReferralSourceField(doc, form, listen);
   listen(record, "click", event => {
     event.stopImmediatePropagation();
     status.hidden = true;
@@ -74,7 +77,7 @@ export function bindDevEnquiry(doc, endpoint) {
   listen(form, "submit", async event => {
     event.preventDefault();
     event.stopImmediatePropagation();
-    if (send.disabled || !realm.validate()) return;
+    if (send.disabled || !realm.validate() || !validateReferralSource()) return;
     const fields = {};
     for (const [name, value] of new realm.FormData(form)) {
       const key = FIELD_MAP[name];

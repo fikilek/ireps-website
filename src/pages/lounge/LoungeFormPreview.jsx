@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import approvedForm from "../../../docs/talk-to-us/talk-to-us-form/talk-to-us-form-preview-v0.2.html?raw";
 import { bindDevEnquiry } from "./bindDevEnquiry";
+import { referralSourceField } from "./referralSourceField";
 import { activeTalkToUsTarget, talkToUsEndpoint } from "../../talkToUsTarget";
 
 // Keep the approved, local-only form and its draft in one document. Only its
@@ -13,6 +14,7 @@ html, body { background: transparent; }
 </style></head>`);
 
 const devForm = embeddedForm
+  .replace('<div class="field full"><label for="message">', referralSourceField + '<div class="field full"><label for="message">')
   .replace("connect-src 'none';", "connect-src 'none'; media-src blob:;")
   .replace("Preview confirmation", "Enquiry received")
   .replace("<p>This simulates successful enquiry storage. No message or voice clip has been sent or saved.</p>", "")
